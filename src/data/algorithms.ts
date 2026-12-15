@@ -1,6 +1,7 @@
 import React from 'react';
 import TwoSumTwoPointersVisualizer from '../visualizers/two-pointers/TwoSum';
 import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicatesFromSortedArray';
+import SquaresOfSortedArrayVisualizer from '../visualizers/two-pointers/SquaresOfSortedArray';
 
 export interface Algorithm {
   id: string;
@@ -41,7 +42,15 @@ export const categories: Category[] = [
           'Sorted array se duplicates hatao in-place, unique elements ki count return karo. O(n) time, O(1) space.',
         difficulty: 'Easy',
         component: RemoveDuplicatesVisualizer,
-      }
+      },
+      {
+        id: 'squares-of-sorted-array',
+        name: 'Squares of a Sorted Array',
+        shortDescription:
+          'Sorted array ke har element ka square karo aur sorted result return karo. Two pointers approach se O(n) me — negative numbers ke square large hote hain, isliye dono ends se compare karte hain.',
+        difficulty: 'Easy',
+        component: SquaresOfSortedArrayVisualizer,
+      },
       // Future:
       // { id: 'three-sum', name: '3Sum', ... , component: ThreeSumVisualizer },
     ],
