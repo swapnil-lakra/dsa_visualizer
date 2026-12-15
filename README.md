@@ -29,10 +29,11 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
 
 ### Two Pointers
 
-| Algorithm | Difficulty | Complexity |
-|---|---|---|
-| [Two Sum (Sorted Array)](./src/visualizers/TwoSumTwoPointersVisualizer.tsx) | Easy | O(n) time, O(1) space |
-| [Remove Duplicates from Sorted Array](./src/visualizers/RemoveDuplicatesVisualizer.tsx) | Easy | O(n) time, O(1) space |
+| Algorithm | Difficulty | Approach | Complexity |
+|---|---|---|---|
+| [Two Sum (Sorted Array)](./src/visualizers/two-pointers/TwoSum.tsx) | Easy | Opposite-end pointers | O(n) time, O(1) space |
+| [Remove Duplicates from Sorted Array](./src/visualizers/two-pointers/RemoveDuplicatesFromSortedArray.tsx) | Easy | Slow / fast pointers | O(n) time, O(1) space |
+| [Squares of a Sorted Array](./src/visualizers/two-pointers/SquaresOfSortedArray.tsx) | Easy | Opposite-end pointers, right-to-left fill | O(n) time, O(n) space |
 
 > More categories (Sliding Window, Binary Search, Dynamic Programming, Graphs) are on the roadmap.
 
@@ -79,6 +80,8 @@ npm run build
 ```text
 src/
 ├── App.tsx                          # Router setup
+├── assets/
+│   └── demo.gif                     # README preview GIF
 ├── data/
 │   └── algorithms.ts                # Central algorithm registry
 ├── pages/
@@ -86,13 +89,15 @@ src/
 │   ├── CategoryPage.tsx             # Algorithms in a category
 │   └── VisualizerPage.tsx           # Individual algorithm player
 └── visualizers/
-    ├── TwoSumTwoPointersVisualizer.tsx
-    └── RemoveDuplicatesVisualizer.tsx
+    └── two-pointers/
+        ├── TwoSum.tsx
+        ├── RemoveDuplicatesFromSortedArray.tsx
+        └── SquaresOfSortedArray.tsx
 ```
 
 ## Adding a New Algorithm
 
-1. **Create** `src/visualizers/MyAlgorithmVisualizer.tsx` following the step-generator pattern
+1. **Create** `src/visualizers/<category>/MyAlgorithm.tsx` following the step-generator pattern (e.g. `src/visualizers/two-pointers/ThreeSum.tsx`)
 
 2. **Register** it in `src/data/algorithms.ts`:
 
@@ -107,6 +112,27 @@ src/
 ```
 
 3. **Done** — it appears on the category page automatically.
+
+## Roadmap
+
+**Done**
+- [x] Two Pointers category
+  - [x] Two Sum (Sorted Array)
+  - [x] Remove Duplicates from Sorted Array
+  - [x] Squares of a Sorted Array
+
+**Upcoming**
+- [ ] Sliding Window category — Max Sum Subarray of size K, Longest Substring Without Repeating Characters
+- [ ] Binary Search category — Classic BS, Lower/Upper Bound, Rotated Array
+- [ ] Dynamic Programming — with table visualization
+- [ ] Graph algorithms — BFS, DFS with node-edge visualization
+- [ ] Sorting algorithms — Bubble, Insertion, Selection, Merge, Quick (bar animation)
+- [ ] "Jump to step" input control
+- [ ] Live deployed demo (Vercel)
+
+## Contributing
+
+Suggestions and PRs are welcome. If you'd like a new algorithm visualized, open an issue with the algorithm name and pseudocode.
 
 ## License
 
