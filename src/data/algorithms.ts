@@ -1,6 +1,6 @@
 import React from 'react';
 import TwoSumTwoPointersVisualizer from '../visualizers/two-pointers/TwoSum';
-import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicateFromSortedArray';
+import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicatesFromSortedArray';
 
 export interface Algorithm {
   id: string;
