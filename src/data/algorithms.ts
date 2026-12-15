@@ -1,0 +1,72 @@
+import React from 'react';
+import TwoSumTwoPointersVisualizer from '../visualizers/two-pointers/TwoSum';
+import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicateFromSortedArray';
+
+export interface Algorithm {
+  id: string;
+  name: string;
+  shortDescription: string;
+  difficulty?: 'Easy' | 'Medium' | 'Hard';
+  component: React.ComponentType;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  algorithms: Algorithm[];
+}
+
+export const categories: Category[] = [
+  {
+    id: 'two-pointers',
+    name: 'Two Pointers',
+    description:
+      'Do pointers use karke array/tree problems ko O(n) time me solve karo. Sorted arrays aur pair-finding ke liye best.',
+    icon: '👉',
+    algorithms: [
+      {
+        id: 'two-sum-sorted',
+        name: 'Two Sum (Sorted Array)',
+        shortDescription:
+          'Sorted array me pair dhoondo jinka sum target ke barabar ho. O(n) time, O(1) space.',
+        difficulty: 'Easy',
+        component: TwoSumTwoPointersVisualizer,
+      },
+      {
+        id: 'remove-duplicates-sorted',
+        name: 'Remove Duplicates from Sorted Array',
+        shortDescription:
+          'Sorted array se duplicates hatao in-place, unique elements ki count return karo. O(n) time, O(1) space.',
+        difficulty: 'Easy',
+        component: RemoveDuplicatesVisualizer,
+      }
+      // Future:
+      // { id: 'three-sum', name: '3Sum', ... , component: ThreeSumVisualizer },
+    ],
+  },
+  // Future categories:
+  // {
+  //   id: 'sliding-window',
+  //   name: 'Sliding Window',
+  //   description: '...',
+  //   icon: '🪟',
+  //   algorithms: [...],
+  // },
+];
+
+export function findCategory(categoryId: string): Category | undefined {
+  return categories.find((c) => c.id === categoryId);
+}
+
+export function findAlgorithm(
+  categoryId: string,
+  algorithmId: string
+): { category: Category; algorithm: Algorithm } | undefined {
+  const category = findCategory(categoryId);
+  if (!category) return undefined;
+  const algorithm = category.algorithms.find((a) => a.id === algorithmId);
+  if (!algorithm) return undefined;
+  return { category, algorithm };
+}

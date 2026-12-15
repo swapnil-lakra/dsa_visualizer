@@ -1,0 +1,46 @@
+import { Link, useParams, Navigate } from 'react-router-dom';
+import { findAlgorithm } from '../data/algorithms';
+
+export default function VisualizerPage() {
+  const { categoryId, algorithmId } = useParams();
+  const found =
+    categoryId && algorithmId
+      ? findAlgorithm(categoryId, algorithmId)
+      : undefined;
+
+  if (!found) return <Navigate to="/" replace />;
+
+  const { category, algorithm } = found;
+  const Visualizer = algorithm.component;
+
+  return (
+    <div className="min-h-screen bg-gray-900 text-gray-100">
+      <div className="max-w-5xl mx-auto p-6">
+        {/* Breadcrumb */}
+        <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
+          <Link to="/" className="hover:text-blue-400 transition-colors">
+            Home
+          </Link>
+          <span>/</span>
+          <Link
+            to={`/category/${category.id}`}
+            className="hover:text-blue-400 transition-colors"
+          >
+            {category.name}
+          </Link>
+          <span>/</span>
+          <span className="text-gray-200">{algorithm.name}</span>
+        </nav>
+
+        {/* Header */}
+        <header className="mb-8">
+          <h1 className="text-3xl font-bold mb-2">{algorithm.name}</h1>
+          <p className="text-gray-400">{algorithm.shortDescription}</p>
+        </header>
+
+        {/* Render the visualizer */}
+        <Visualizer />
+      </div>
+    </div>
+  );
+}
