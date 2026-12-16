@@ -1,8 +1,11 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { findCategory } from '../data/algorithms';
-import { getNotesByCategory } from '../data/notes';
+import { findCategory, findAlgorithm } from '../data/algorithms';
+import {
+  getNotesByCategory,
+  getNotesByAlgorithm,
+} from '../data/notes';
 
 function getReadingTime(sections: { content: string }[]): number {
   const totalWords = sections
@@ -13,12 +16,30 @@ function getReadingTime(sections: { content: string }[]): number {
 }
 
 export default function NotesPage() {
-  const { categoryId } = useParams();
+  const { categoryId, algorithmId } = useParams();
   const category = categoryId ? findCategory(categoryId) : undefined;
-  const notes = categoryId ? getNotesByCategory(categoryId) : undefined;
 
   if (!category) return <Navigate to="/" replace />;
 
+  const algorithm = algorithmId
+    ? findAlgorithm(category.id, algorithmId)?.algorithm
+    : undefined;
+
+  const notes = algorithmId
+    ? getNotesByAlgorithm(category.id, algorithmId)
+    : getNotesByCategory(category.id);
+
+  // If algorithm notes don't exist, fall back to category notes
+  if (algorithmId && !notes) {
+    return <Navigate to={`/category/${category.id}/notes`} replace />;
+  }
+
+  // If algorithm ID doesn't exist, redirect to category page
+  if (algorithmId && !algorithm) {
+    return <Navigate to={`/category/${category.id}`} replace />;
+  }
+
+  // Notes not present at all — graceful empty state
   if (!notes) {
     return (
       <div className="min-h-screen bg-gray-900 text-gray-100">
@@ -47,6 +68,9 @@ export default function NotesPage() {
 
   const readingTime = getReadingTime(notes.sections);
 
+  // Footer CTA target — algorithm notes go to that algorithm, category notes go to first algorithm
+  const tryOutAlgorithm = algorithm || category.algorithms[0];
+
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100">
       <div className="max-w-6xl mx-auto p-6">
@@ -62,6 +86,17 @@ export default function NotesPage() {
           >
             {category.name}
           </Link>
+          {algorithm && (
+            <>
+              <span>/</span>
+              <Link
+                to={`/category/${category.id}/algorithm/${algorithm.id}`}
+                className="hover:text-blue-400 transition-colors"
+              >
+                {algorithm.name}
+              </Link>
+            </>
+          )}
           <span>/</span>
           <span className="text-gray-200">Study Notes</span>
         </nav>
@@ -71,7 +106,7 @@ export default function NotesPage() {
           <div className="flex items-center gap-3 mb-3">
             <span className="text-3xl">📖</span>
             <span className="text-sm uppercase tracking-wider text-blue-400 font-semibold">
-              Study Notes
+              {algorithm ? 'Algorithm Notes' : 'Study Notes'}
             </span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold mb-3">
@@ -144,14 +179,18 @@ export default function NotesPage() {
             {/* Footer CTA */}
             <div className="mt-16 pt-8 border-t border-gray-800 flex flex-wrap gap-4 justify-between items-center">
               <Link
-                to={`/category/${category.id}`}
+                to={
+                  algorithm
+                    ? `/category/${category.id}/algorithm/${algorithm.id}`
+                    : `/category/${category.id}`
+                }
                 className="text-gray-400 hover:text-blue-400 text-sm transition-colors"
               >
-                ← Back to {category.name}
+                ← Back to {algorithm ? algorithm.name : category.name}
               </Link>
-              {category.algorithms.length > 0 && (
+              {tryOutAlgorithm && (
                 <Link
-                  to={`/category/${category.id}/algorithm/${category.algorithms[0].id}`}
+                  to={`/category/${category.id}/algorithm/${tryOutAlgorithm.id}`}
                   className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm font-semibold transition-colors"
                 >
                   Try it out — Visualize →

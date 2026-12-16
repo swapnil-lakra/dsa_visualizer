@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { findAlgorithm } from '../data/algorithms';
-import { getNotesByCategory } from '../data/notes';
+import { getNotesByCategory, getNotesByAlgorithm } from '../data/notes';
 
 export default function VisualizerPage() {
   const { categoryId, algorithmId } = useParams();
@@ -13,7 +13,14 @@ export default function VisualizerPage() {
 
   const { category, algorithm } = found;
   const Visualizer = algorithm.component;
-  const hasNotes = getNotesByCategory(category.id) !== undefined;
+  
+  const algorithmNotes = getNotesByAlgorithm(category.id, algorithm.id);
+  const categoryNotes = getNotesByCategory(category.id);
+  const notesLink = algorithmNotes
+    ? `/category/${category.id}/algorithm/${algorithm.id}/notes`
+    : categoryNotes
+    ? `/category/${category.id}/notes`
+    : null;
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100">
@@ -41,9 +48,9 @@ export default function VisualizerPage() {
               <h1 className="text-3xl font-bold mb-2">{algorithm.name}</h1>
               <p className="text-gray-400">{algorithm.shortDescription}</p>
             </div>
-            {hasNotes && (
+            {notesLink && (
               <Link
-                to={`/category/${category.id}/notes`}
+                to={notesLink}
                 className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-blue-500 rounded-lg px-4 py-2 text-sm font-semibold text-gray-200 transition-all shrink-0"
               >
                 📖 Study Notes

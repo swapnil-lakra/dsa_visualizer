@@ -10,11 +10,15 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/category/:categoryId" element={<CategoryPage />} />
+        <Route path="/category/:categoryId/notes" element={<NotesPage />} />
         <Route
           path="/category/:categoryId/algorithm/:algorithmId"
           element={<VisualizerPage />}
         />
-        <Route path="/category/:categoryId/notes" element={<NotesPage />} />
+        <Route
+          path="/category/:categoryId/algorithm/:algorithmId/notes"
+          element={<NotesPage />}
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

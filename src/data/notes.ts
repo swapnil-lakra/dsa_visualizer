@@ -1,17 +1,21 @@
 export interface NoteSection {
   id: string;
   title: string;
-  content: string; // markdown
+  content: string;
 }
 
-export interface CategoryNotes {
+export interface NotesEntry {
   categoryId: string;
+  algorithmId?: string; // optional — if present, algorithm-specific notes
   title: string;
   lastUpdated: string;
   sections: NoteSection[];
 }
 
-export const categoryNotes: CategoryNotes[] = [
+export const allNotes: NotesEntry[] = [
+  // ============================================================
+  // CATEGORY-LEVEL NOTES: Two Pointers pattern
+  // ============================================================
   {
     categoryId: 'two-pointers',
     title: 'Two Pointer Algorithm Pattern — Study Notes',
@@ -101,10 +105,124 @@ def two_sum_two_pointers(arr, target):
       },
     ],
   },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Remove Duplicates from Sorted Array
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'remove-duplicates-sorted',
+    title: 'Remove Duplicates from Sorted Array — Study Notes',
+    lastUpdated: '2025-12-16',
+    sections: [
+      {
+        id: 'decision-checklist',
+        title: '1. Decision Checklist: Identifying Two Pointers',
+        content: `Before coding, check if the problem meets the **4 core criteria** for applying the Two Pointer pattern:
+
+1. **Data Structure** — The problem is built on an **Array**.
+2. **Sorted Input** — The array is already **sorted**.
+3. **Operation Type** — The task requires **removing duplicates** or **rearranging** elements.
+4. **Space Constraint** — Explicit requirement to modify the array **in-place** with no extra space.`,
+      },
+      {
+        id: 'intuition',
+        title: '2. Intuition & Real-World Analogy (CM & Officer)',
+        content: `### The Two Roles
+
+To conceptualize two pointers working in tandem, imagine a housing allocation analogy:
+
+- **Officer (slow pointer)** — Tracks the index of the **last filled unique slot**. Starts at index \`0\` because the first element of a sorted array is guaranteed to be unique.
+- **CM (fast pointer)** — Traverses the array from index \`1\` to \`n - 1\` to inspect every element.
+
+### Why Sorted Array Helps
+
+In a sorted array, duplicate elements are **guaranteed to sit adjacent** to each other in contiguous blocks. This means we only need to compare each element with the last unique element seen so far.
+
+### Why Brute Force is Worse
+
+Gathering each unique group into separate auxiliary arrays requires **extra storage**, leading to \`O(n)\` space complexity. Two pointers handle everything in **a single pass with O(1) space**.`,
+      },
+      {
+        id: 'algorithm-logic',
+        title: '3. Core Algorithm Logic',
+        content: `1. **Initialization** — Set \`Officer = 0\`, \`CM = 1\`, and \`res = 1\` (first element is always unique).
+2. **Duplicate Check**
+   - If \`arr[CM] == arr[CM - 1]\` → duplicate, CM just advances.
+   - If \`arr[CM] != arr[CM - 1]\` → new unique detected.
+3. **Placement Action**
+   - Copy \`arr[CM]\` into the next slot at \`arr[Officer + 1]\`
+   - Increment \`Officer++\`
+   - Increment \`res++\`
+   - Advance \`CM++\`
+4. **No Swapping Needed** — Overwriting elements directly at \`arr[Officer + 1]\` is sufficient because only the **first unique array slots** matter for the output. Order of trailing garbage doesn't matter.
+
+> **Officer vs. CM in Pseudocode:** In the pseudocode below, these two pointers are named \`i\` and \`j\` respectively — \`i\` is the Officer, \`j\` is the CM.`,
+      },
+      {
+        id: 'dry-run',
+        title: '4. Step-by-Step Dry Run',
+        content: `**Example:** \`arr = [1, 1, 2, 3]\`, \`n = 4\`
+
+**Initial State:** \`Officer = 0\`, \`res = 1\`, \`CM = 1\`
+
+| Iteration | CM | arr[CM] | Compare with | Result | Action | Officer | res |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | arr[0] = 1 | Equal (Duplicate) | Skip | 0 | 1 |
+| 2 | 2 | 2 | arr[1] = 1 | Not equal (Unique) | Place 2 at arr[1] | 1 | 2 |
+| 3 | 3 | 3 | arr[2] = 2 | Not equal (Unique) | Place 3 at arr[2] | 2 | 3 |
+| End | 4 | — | — | CM = n → exit | — | 2 | 3 |
+
+**Output:** Modified array = \`[1, 2, 3, 3]\`, returning \`res = 3\` unique elements.
+
+> Only the first \`res\` elements \`[1, 2, 3]\` matter. Trailing elements are garbage.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '5. Pseudocode',
+        content: `\`\`\`text
+FUNCTION removeDuplicates(arr, n):
+    IF n == 0:
+        RETURN 0
+
+    i = 0
+
+    FOR j = 1 TO n - 1:
+        IF arr[j] != arr[i]:
+            i = i + 1
+            arr[i] = arr[j]
+
+    RETURN i + 1
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '6. Complexity Analysis',
+        content: `- **Time Complexity: O(n)** — The CM pointer traverses the array in a single linear pass. Each element is inspected exactly once.
+- **Space Complexity: O(1)** — The array is modified strictly in-place without allocating any secondary arrays.
+
+### Time Complexity Rule
+
+When calculating the overall runtime for independent tasks, the **dominating (maximum)** complexity term determines the overall total. For example: \`O(n) + O(n log n) = O(n log n)\`.`,
+      },
+    ],
+  },
 ];
 
-export function getNotesByCategory(
-  categoryId: string
-): CategoryNotes | undefined {
-  return categoryNotes.find((n) => n.categoryId === categoryId);
+// ============================================================
+// Lookup helpers
+// ============================================================
+
+export function getNotesByCategory(categoryId: string): NotesEntry | undefined {
+  return allNotes.find((n) => n.categoryId === categoryId && !n.algorithmId);
+}
+
+export function getNotesByAlgorithm(
+  categoryId: string,
+  algorithmId: string
+): NotesEntry | undefined {
+  return allNotes.find(
+    (n) => n.categoryId === categoryId && n.algorithmId === algorithmId
+  );
 }
