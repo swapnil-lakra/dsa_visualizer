@@ -1,5 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { findCategory } from '../data/algorithms';
+import { getNotesByCategory } from '../data/notes'; 
 
 const difficultyColors: Record<string, string> = {
   Easy: 'bg-green-500/20 text-green-400 border border-green-500/30',
@@ -10,6 +11,7 @@ const difficultyColors: Record<string, string> = {
 export default function CategoryPage() {
   const { categoryId } = useParams();
   const category = categoryId ? findCategory(categoryId) : undefined;
+  const hasNotes = category ? getNotesByCategory(category.id) !== undefined : false;
 
   if (!category) return <Navigate to="/" replace />;
 
@@ -33,6 +35,29 @@ export default function CategoryPage() {
           </div>
           <p className="text-gray-400 max-w-2xl">{category.description}</p>
         </header>
+
+        {/* Study Notes Callout */}
+        {hasNotes && (
+          <Link
+            to={`/category/${category.id}/notes`}
+            className="block mb-8 group"
+          >
+            <div className="flex items-center gap-4 p-5 bg-linear-to-r from-blue-600/15 via-purple-600/15 to-pink-600/15 border border-blue-500/30 hover:border-blue-500 rounded-xl transition-all hover:shadow-xl hover:shadow-blue-500/10">
+              <div className="text-4xl">📖</div>
+              <div className="flex-1">
+                <div className="font-bold text-lg group-hover:text-blue-400 transition-colors">
+                  Study Notes
+                </div>
+                <div className="text-sm text-gray-400">
+                  Full theory, pseudocode, comparison matrix, and decision flowchart — GfG-style
+                </div>
+              </div>
+              <span className="text-blue-400 text-sm font-semibold group-hover:translate-x-1 transition-transform">
+                Read →
+              </span>
+            </div>
+          </Link>
+        )}
 
         {/* Algorithms Grid */}
         {category.algorithms.length === 0 ? (
