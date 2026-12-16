@@ -208,6 +208,123 @@ When calculating the overall runtime for independent tasks, the **dominating (ma
       },
     ],
   },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Squares of a Sorted Array
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'squares-of-sorted-array',
+    title: 'Squares of a Sorted Array — Study Notes',
+    lastUpdated: '2025-12-16',
+    sections: [
+      {
+        id: 'problem-statement',
+        title: '1. Problem Statement & The Core Challenge',
+        content: `**Problem Definition:** Given an array sorted in non-decreasing order containing both negative and positive integers, return a new array containing the squares of each number, also sorted in non-decreasing order.
+
+### Why Simple Squaring Fails
+
+- If all elements in the array are **positive**, squaring each element **preserves** the sorted order.
+- When **negative numbers** are present (e.g., \`[-4, -1, 0, 3, 10]\`), squaring turns negative values into positive ones (e.g., \`-4² = 16\`). This **destroys** the sorted order, yielding \`[16, 1, 0, 9, 100]\` — where large squared values end up at the beginning.`,
+      },
+      {
+        id: 'brute-vs-optimal',
+        title: '2. Brute Force vs. Optimal Follow-Up',
+        content: `| Approach | Strategy | Time Complexity | Space Complexity | Notes |
+|---|---|---|---|---|
+| **Brute Force** | Square every element, then apply a standard sorting function | O(n log n) | O(n) or O(1) | O(n) to square + O(n log n) to sort |
+| **Two Pointer (Optimal)** | Partition into negative/positive components and merge in linear time | O(n) | O(n) | Satisfies interview follow-up constraints |`,
+      },
+      {
+        id: 'prerequisite-merge',
+        title: '3. Prerequisite Concept: Merging Two Sorted Arrays',
+        content: `To solve the squaring problem in linear time, you must first understand how to merge two independently sorted arrays:
+
+1. **Pointer Setup** — Place pointer \`i\` at index 0 of Array 1 and pointer \`j\` at index 0 of Array 2.
+2. **Comparison Step** — Compare \`Array1[i]\` and \`Array2[j]\`. Place the smaller element into the result array at position \`id\`.
+3. **Pointer Movement** — Advance whichever pointer contributed its element (\`i++\` or \`j++\`), and advance \`id++\`.
+4. **Exhaustion Handling** — When one pointer reaches the end of its array, append all remaining elements from the other array directly into the result array.
+
+> **Complexity:** Merges both arrays in single-pass linear time — \`O(n + m)\` — without calling any sort function.`,
+      },
+      {
+        id: 'key-intuition',
+        title: '4. Key Intuition: Reducing Squaring to Array Merging',
+        content: `The problem can be solved by recognizing how squaring affects negative vs. positive parts of a sorted array:
+
+### Negative Portion Property
+
+- Taking the negative elements (e.g., \`[-4, -2, -1]\`) and squaring them gives \`[16, 4, 1]\`.
+- Because **smaller negative numbers have larger absolute values**, squaring negative numbers produces an array sorted in **descending** order.
+- Reversing this squared array produces \`[1, 4, 16]\`, which is now sorted in **ascending** order.
+
+### Positive Portion Property
+
+- Taking the positive elements (e.g., \`[1, 2, 4]\`) and squaring them gives \`[1, 4, 16]\`, which remains naturally sorted in **ascending** order.
+
+### The Breakthrough
+
+- You now have two separate ascending sorted arrays: \`[1, 4, 16]\` (from the negative portion, reversed) and \`[1, 4, 16]\` (from the positive portion).
+- **Merging** these two sorted arrays using Two Pointers yields the final sorted array in **O(n) time**.`,
+      },
+      {
+        id: 'decision-branches',
+        title: '5. Algorithm Decision Branches',
+        content: `### Case 1: All Elements are Positive (No Negative Elements)
+
+If the negative array size is 0, simply square every element in-place or into a result array and return.
+
+### Case 2: All Elements are Negative (No Positive Elements)
+
+If the positive array size is 0, square every element, reverse the resulting array, and return.
+
+### Case 3: Mixed Array (Both Negative and Positive Elements Present)
+
+1. Separate negative elements into list **A** and positive elements into list **B**.
+2. Square all elements in **A** and reverse **A**.
+3. Square all elements in **B**.
+4. Use the **two-pointer merge** algorithm to combine **A** and **B** into the final result array.
+
+> **Note:** The elegant pseudocode below collapses all three cases into a single loop by filling the result from **right to left** — comparing the squared values at both ends and picking the larger one.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '6. High-Level Pseudocode',
+        content: `\`\`\`text
+FUNCTION sortedSquares(nums):
+    n = LENGTH(nums)
+    result = NEW ARRAY of size n
+
+    left = 0
+    right = n - 1
+    pos = n - 1
+
+    WHILE left <= right:
+        leftSq = nums[left] * nums[left]
+        rightSq = nums[right] * nums[right]
+
+        IF leftSq > rightSq:
+            result[pos] = leftSq
+            left = left + 1
+        ELSE:
+            result[pos] = rightSq
+            right = right - 1
+
+        pos = pos - 1
+
+    RETURN result
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '7. Complexity Summary',
+        content: `- **Time Complexity: O(n)** — Traversing the input array, squaring/reversing partitions, and merging with two pointers each operate in linear time.
+- **Space Complexity: O(n)** — Required to store the auxiliary positive/negative partitions and the output array.`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
