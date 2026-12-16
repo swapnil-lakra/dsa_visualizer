@@ -24,6 +24,7 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
 - 🎨 **Color-coded states** — Pointers, active elements, writes, and results each have distinct colors.
 - 📱 **Responsive** — Works cleanly on desktop, tablet, and mobile.
 - 🧩 **Scalable architecture** — Adding a new algorithm is a ~10-line change (see below).
+- 📖 **Study Notes** — GeeksforGeeks-style notes for each category with theory, decision flowchart, pseudocode, comparison matrix, TOC navigation, and reading time.
 
 ## Algorithms Implemented
 
@@ -44,6 +45,8 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
 | Framework | **React 18** + **TypeScript** |
 | Routing | **React Router v6** |
 | Styling | **Tailwind CSS** |
+| Markdown | **react-markdown** + **remark-gfm** |
+| Styling (prose) | **@tailwindcss/typography** |
 | Build | **Vite** |
 | State | **React Hooks** (no external state lib needed) |
 
@@ -57,6 +60,8 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
   1. Create a visualizer component
   2. Add an entry to the registry
   3. Done — routes, home page, and category page all update automatically.
+
+  - **Data-driven notes** — Study notes live as markdown in [`src/data/notes.ts`](./src/data/notes.ts), keyed by category ID. Adding notes for a new category is a single data entry — the route, page, and conditional UI all update automatically.
 
 ## Getting Started
 
@@ -83,11 +88,13 @@ src/
 ├── assets/
 │   └── demo.gif                     # README preview GIF
 ├── data/
-│   └── algorithms.ts                # Central algorithm registry
+│   ├── algorithms.ts                # Central algorithm registry
+│   └── notes.ts                     # Study notes content store
 ├── pages/
 │   ├── HomePage.tsx                 # Category grid
 │   ├── CategoryPage.tsx             # Algorithms in a category
-│   └── VisualizerPage.tsx           # Individual algorithm player
+│   ├── VisualizerPage.tsx           # Individual algorithm player
+│   └── NotesPage.tsx                # Study notes renderer
 └── visualizers/
     └── two-pointers/
         ├── TwoSum.tsx
@@ -120,6 +127,7 @@ src/
   - [x] Two Sum (Sorted Array)
   - [x] Remove Duplicates from Sorted Array
   - [x] Squares of a Sorted Array
+- [x] Study Notes section — markdown-driven, GfG-style
 
 **Upcoming**
 - [ ] Sliding Window category — Max Sum Subarray of size K, Longest Substring Without Repeating Characters
@@ -141,7 +149,3 @@ MIT — see [LICENSE](./LICENSE) for details.
 ## Connect
 
 - **Swapnil Lakra** — [LinkedIn](https://www.linkedin.com/in/swapnil-lakra/) 
-
-
-
-
