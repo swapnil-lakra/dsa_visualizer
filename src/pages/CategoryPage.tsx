@@ -60,11 +60,7 @@ export default function CategoryPage() {
         )}
 
         {/* Algorithms Grid */}
-        {category.algorithms.length === 0 ? (
-          <div className="text-center text-gray-500 py-16 bg-gray-800/40 rounded-xl border border-dashed border-gray-700">
-            Iss category me abhi koi algorithm add nahi hua.
-          </div>
-        ) : (
+        {category.algorithms.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {category.algorithms.map((algo) => (
               <Link
@@ -93,7 +89,11 @@ export default function CategoryPage() {
               </Link>
             ))}
           </div>
-        )}
+        ) : !hasNotes ? (
+          <div className="text-center text-gray-500 py-16 bg-gray-800/40 rounded-xl border border-dashed border-gray-700">
+            Iss category me abhi koi algorithm add nahi hua.
+          </div>
+        ) : null}
 
         <div className="mt-10">
           <Link

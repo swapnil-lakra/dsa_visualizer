@@ -24,9 +24,16 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
 - 🎨 **Color-coded states** — Pointers, active elements, writes, and results each have distinct colors.
 - 📱 **Responsive** — Works cleanly on desktop, tablet, and mobile.
 - 🧩 **Scalable architecture** — Adding a new algorithm is a ~10-line change (see below).
-- 📖 **Study Notes** — GeeksforGeeks-style notes at both category and algorithm level — theory, decision flowchart, pseudocode, comparison matrix, TOC navigation, and reading time.
+- 📖 **Study Notes** — GeeksforGeeks-style notes at category, algorithm, and concept level — theory, decision flowchart, pseudocode, comparison matrix, TOC navigation, and reading time.
 
 ## Algorithms Implemented
+
+### Fundamentals
+
+| Topic | Notes |
+|---|---|
+| [Mastering Time Complexity](./src/data/notes.ts) | Operations benchmark, input-size → complexity mapping, mathematical rules, code patterns, verification tips |
+
 
 ### Two Pointers
 

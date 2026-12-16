@@ -21,6 +21,14 @@ export interface Category {
 
 export const categories: Category[] = [
   {
+    id: 'fundamentals',
+    name: 'Fundamentals',
+    description:
+      'Core DSA concepts every developer should master — time complexity, space complexity, and more. No algorithms here, just notes.',
+    icon: '🧠',
+    algorithms: [],
+  },
+  {
     id: 'two-pointers',
     name: 'Two Pointers',
     description:

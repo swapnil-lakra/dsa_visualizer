@@ -14,6 +14,130 @@ export interface NotesEntry {
 
 export const allNotes: NotesEntry[] = [
   // ============================================================
+  // CATEGORY-LEVEL NOTES: Fundamentals — Time Complexity
+  // ============================================================
+  {
+    categoryId: 'fundamentals',
+    title: 'Mastering Time Complexity — Study Notes',
+    lastUpdated: '2025-12-16',
+    sections: [
+      {
+        id: 'overview',
+        title: '1. Overview & Core Purpose',
+        content: `- **Why Time Complexity Matters** — Understanding time complexity allows you to choose the correct algorithm for a problem **before** writing code.
+- **Input-Driven Algorithm Selection** — Even if a pattern isn't immediately obvious, the **input size (n)** specified in problem constraints provides a direct hint about which algorithms will pass and which will cause a **Time Limit Exceeded (TLE)** error.`,
+      },
+      {
+        id: 'operations-benchmark',
+        title: '2. The Operations Benchmark (Online Judges)',
+        content: `- **The Golden Rule** — Standard online judges (e.g., LeetCode, GeeksforGeeks) generally allow up to **10⁸ simple operations** per submission.
+- **Language Handling** — Platform execution limits are adjusted based on the language (e.g., C++ may get ~1s, Python ~2s, JavaScript ~3s), but the maximum allowed number of simple operations (**10⁸**) remains constant across languages.
+- **Definition of Simple Operation** — Basic assignments (\`a = 10\`), arithmetic (\`a = b + c\`), and simple prints (\`print("hello")\`) each count as **1 simple operation** taking constant unit time.`,
+      },
+      {
+        id: 'input-size-benchmark',
+        title: '3. Choosing the Target Time Complexity from Input Size (n)',
+        content: `By checking the maximum value of **n** given in the problem statement, you can instantly determine the maximum allowed time complexity:
+
+| Input Size (n) | Max Allowed Complexity | Max Operations Calculation | Will Fail |
+|---|---|---|---|
+| n ≤ 10 | O(n!), O(2ⁿ), O(n³), O(n²) | 10! = 3.6 × 10⁶ operations (< 10⁸) | O(nⁿ) = 10¹⁰ > 10⁸ |
+| n ≤ 1,000 (10³) | O(n²) | (10³)² = 10⁶ operations (< 10⁸) | O(n³) = 10⁹ > 10⁸ |
+| n ≤ 10⁵ (100,000) | O(n log n) or O(n) | 10⁵ · log₂(10⁵) ≈ 3 × 10⁶ operations (< 10⁸) | O(n²) = 10¹⁰ > 10⁸ |
+| n ≤ 10⁸ | O(n) | 10⁸ operations (= 10⁸) | O(n log n) > 10⁸ |
+| n ≥ 10⁹ | O(log n) | log₂(10⁹) ≈ 30 operations (< 10⁸) | O(n) = 10⁹ > 10⁸ |`,
+      },
+      {
+        id: 'math-rules',
+        title: '4. Mathematical Rules for Deriving Big-O Complexity',
+        content: `### A. Constant Time O(1)
+
+**O(1)** does not mean a program executes in literally 1 second or 1 step — it means the execution time is **constant** and completely **independent of the input size (n)**.
+
+### B. Independent Section Decomposition
+
+Break a program into independent sections (lines or blocks of code that execute and terminate independently).
+
+**Rule:** \`Total Program Complexity = max(Complexity of Section₁, Complexity of Section₂, ..., Complexity of Sectionₖ)\`
+
+In plain words — **total complexity = the maximum complexity among all independent sections.**
+
+### C. Dominant Term & Dropping Constants
+
+When evaluating polynomial expressions (e.g., \`n² + n + 1\` or \`n - 1\`), only retain the term with the **highest power of n** (highest growth rate) and discard lower-order terms and constant multipliers.
+
+- \`O(n - 1)\` → **O(n)**
+- \`O(n² + n + 1)\` → **O(n²)**
+- \`O(1 + n + n log n)\` → **O(n log n)**`,
+      },
+      {
+        id: 'code-patterns',
+        title: '5. Code Pattern Analysis & Examples',
+        content: `### Example 1: Fixed-Count Loop (Input-Independent)
+
+\`\`\`python
+for i in range(100):
+    print("Hello")
+\`\`\`
+
+- **Analysis** — Runs exactly 100 times regardless of whether \`n = 10\` or \`n = 10⁵\`.
+- **Complexity** — **O(1)** (Constant Time).
+
+### Example 2: Single Linear Loop
+
+\`\`\`python
+for i in range(n):
+    print("World")
+\`\`\`
+
+- **Analysis** — Executed \`n\` times, performing 1 simple operation per iteration (\`n × O(1)\`).
+- **Complexity** — **O(n)**.
+
+### Example 3: Nested Loops
+
+\`\`\`python
+for i in range(n):
+    for j in range(n):
+        print("Hello")
+\`\`\`
+
+- **Analysis** — Outer loop runs \`n\` times; for each outer iteration, inner loop runs \`n\` times. Total operations = \`n × n × 1 = n²\`.
+- **Complexity** — **O(n²)**.
+- *(Note: Triply nested \`n\`-loops produce \`O(n³)\`.)*
+
+### Example 4: Multi-Section Program (Print + Loop + Sorting)
+
+\`\`\`python
+# Section 1: Simple Print
+print("Starting program")
+
+# Section 2: Linear Loop
+for i in range(n):
+    print(arr[i])
+
+# Section 3: Built-in Array Sort
+arr.sort()  # O(n log n)
+\`\`\`
+
+- **Analysis:**
+  - Section 1 = **O(1)**
+  - Section 2 = **O(n)**
+  - Section 3 = **O(n log n)**
+- **Total Complexity** — \`max(O(1), O(n), O(n log n))\` = **O(n log n)**.`,
+      },
+      {
+        id: 'verification-tip',
+        title: '6. Quick Verification Tip: Value Substitution',
+        content: `When unsure which complexity class is larger (e.g., comparing **O(n²)** vs **O(n log n)**):
+
+1. Plug in a small concrete test value, such as \`n = 3\`.
+2. \`3² = 9\` operations.
+3. \`3 × log₂(3) ≈ 3 × 1.58 ≈ 4.75\` operations.
+4. Since \`9 > 4.75\`, **O(n²)** grows faster and dominates **O(n log n)**.`,
+      },
+    ],
+  },
+  // ============================================================
   // CATEGORY-LEVEL NOTES: Two Pointers pattern
   // ============================================================
   {
