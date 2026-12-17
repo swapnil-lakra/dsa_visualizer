@@ -3,6 +3,7 @@ import TwoSumTwoPointersVisualizer from '../visualizers/two-pointers/TwoSum';
 import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicatesFromSortedArray';
 import SquaresOfSortedArrayVisualizer from '../visualizers/two-pointers/SquaresOfSortedArray';
 import ThreeSumVisualizer from '../visualizers/two-pointers/ThreeSum';
+import ThreeSumClosestVisualizer from '../visualizers/two-pointers/ThreeSumClosest';
 
 export interface Algorithm {
   id: string;
@@ -67,6 +68,14 @@ export const categories: Category[] = [
           'Sorted array me teen numbers dhoondo jinka sum zero ho. Outer loop ek element fix karta hai, inner loop two pointers se pair dhoondta hai. O(n²) time.',
         difficulty: 'Medium',
         component: ThreeSumVisualizer,
+      },
+      {
+        id: 'three-sum-closest',
+        name: '3Sum Closest',
+        shortDescription:
+          'Sorted array me teen numbers dhoondo jinka sum target ke sabse kareeb ho. Outer loop + inner two pointers. min_diff aur best result track karta hai. O(n²) time.',
+        difficulty: 'Medium',
+        component: ThreeSumClosestVisualizer,
       },
     ],
   },
