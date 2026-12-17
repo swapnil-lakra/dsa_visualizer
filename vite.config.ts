@@ -10,4 +10,24 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss()
   ],
-})
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'markdown-vendor',
+              test: /node_modules[\\/](react-markdown|remark-|rehype-|micromark|unified|mdast|hast|unist|vfile|mdast-util|hast-util|micromark-util|unist-util)/,
+              priority: 15,
+            },
+          ],
+        },
+      },
+    },
+  },
+});
