@@ -449,6 +449,218 @@ END FUNCTION
       },
     ],
   },
+    // ============================================================
+  // ALGORITHM-LEVEL NOTES: 3Sum (Triplet Sum to Zero)
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'three-sum',
+    title: '3Sum (Triplet Sum to Zero) — Study Notes',
+    lastUpdated: '2025-12-18',
+    sections: [
+      {
+        id: 'problem-statement',
+        title: '1. Problem Statement & Constraints',
+        content: `**Goal:** Given an integer array, find **all unique triplets** \`[nums[i], nums[j], nums[k]]\` such that \`nums[i] + nums[j] + nums[k] == 0\`.
+
+**Constraint:** Duplicate triplets are **strictly forbidden** in the output. For example, \`[1, -1, 0]\` and \`[1, 0, -1]\` are considered identical — only one should be returned.`,
+      },
+      {
+        id: 'pattern-identification',
+        title: '2. Pattern Identification & Brute Force',
+        content: `- **Why Two Pointers Applies** — The input is an array requiring us to find **multiple elements (triplets)** rather than a single target. Sorting the array enables pointer coordination.
+- **Brute Force Approach** — Running three nested loops (\`i, j, k\`) to evaluate all triplet combinations yields **O(n³)** time complexity and **O(1)** space complexity.`,
+      },
+      {
+        id: 'core-intuition',
+        title: '3. Core Intuition: Reducing 3Sum to 2Sum',
+        content: `- Fix one element \`nums[i]\` in an outer loop.
+- The equation \`nums[i] + x + y = 0\` simplifies to finding a pair \`(x, y)\` such that \`x + y = -nums[i]\`.
+- This transforms **3Sum into running 2Sum** with \`target = -nums[i]\` for each element \`i\` in the array.
+
+> **Key Insight:** Two-pointer coordination works because we've sorted the array. For each fixed \`nums[i]\`, we search for a pair in the remaining suffix using opposite-end pointers.`,
+      },
+      {
+        id: 'duplicate-handling',
+        title: '4. Handling Duplicate Triplets',
+        content: `To ensure all returned triplets are unique, duplicate values must be skipped in **both** the outer and inner loops:
+
+### Outer Loop (i)
+
+\`\`\`text
+IF i > 0 AND arr[i] == arr[i - 1]:
+    CONTINUE
+\`\`\`
+
+### Inner Pointers (left & right)
+
+When \`sum == 0\`, save the triplet, then skip duplicates using lookahead loops **before** the final advance:
+
+\`\`\`text
+WHILE left < right AND arr[left] == arr[left + 1]:
+    left = left + 1
+WHILE left < right AND arr[right] == arr[right - 1]:
+    right = right - 1
+
+left = left + 1
+right = right - 1
+\`\`\`
+
+> **Why lookahead?** The current \`left\` and \`right\` point to the triplet we just recorded. Lookahead skips any duplicates that would produce the **same** triplet again. After skipping, the final \`+1\`/\`-1\` moves past the "safe" element.`,
+      },
+      {
+        id: 'pointer-boundaries',
+        title: '5. Pointer Boundaries',
+        content: `- **Outer Loop Range** — \`i\` iterates from \`0\` to \`n - 3\` (\`i < n - 2\`), because at least **two elements** must remain after \`i\` to form a pair.
+- **Inner Pointers** — \`left\` starts at \`i + 1\` and \`right\` starts at \`n - 1\`.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '6. Pseudocode',
+        content: `\`\`\`text
+FUNCTION threeSum(arr):
+    SORT arr in ascending order
+    INITIALIZE result AS empty list of triplets
+
+    FOR i FROM 0 TO length(arr) - 3:
+        // Skip duplicate values for the first element
+        IF i > 0 AND arr[i] == arr[i - 1]:
+            CONTINUE
+
+        left = i + 1
+        right = length(arr) - 1
+
+        WHILE left < right:
+            sum = arr[i] + arr[left] + arr[right]
+
+            IF sum == 0:
+                ADD triplet [arr[i], arr[left], arr[right]] TO result
+
+                // Skip duplicate values for left and right pointers
+                WHILE left < right AND arr[left] == arr[left + 1]:
+                    left = left + 1
+                WHILE left < right AND arr[right] == arr[right - 1]:
+                    right = right - 1
+
+                // Move both pointers inward after recording a valid triplet
+                left = left + 1
+                right = right - 1
+
+            ELSE IF sum > 0:
+                // Sum is too large, decrease it by moving right pointer left
+                right = right - 1
+
+            ELSE:
+                // Sum is too small, increase it by moving left pointer right
+                left = left + 1
+
+    RETURN result
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '7. Complexity Analysis',
+        content: `- **Time Complexity: O(n²)** — Sorting takes **O(n log n)**, and the outer loop runs **O(n)** times with an inner two-pointer search taking **O(n)** time. Total: \`O(n log n + n²) = O(n²)\`.
+- **Space Complexity: O(1)** auxiliary space (excluding space needed for storing the output).`,
+      },
+      {
+        id: 'comparison',
+        title: '8. Comparison with 3Sum Closest',
+        content: `| Problem | Target | Goal | Duplicate Handling | Time Complexity | Space Complexity |
+|---|---|---|---|---|---|
+| **3Sum** | Fixed 0 | Return all unique triplets | Required for \`i\`, \`left\`, \`right\` | O(n²) | O(1) |
+| **3Sum Closest** | Variable target | Return single closest sum | Not required (single solution assumed) | O(n²) | O(1) |`,
+      },
+    ],
+  },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: 3Sum Closest
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'three-sum-closest',
+    title: '3Sum Closest — Study Notes',
+    lastUpdated: '2025-12-18',
+    sections: [
+      {
+        id: 'problem-statement',
+        title: '1. Problem Statement & Core Concept',
+        content: `**Goal:** Given an integer array and a target, find three integers whose sum is **closest to target** and return that sum.
+
+### Definition of "Closest"
+
+Distance is measured by **absolute difference**: \`diff = abs(current_sum - target)\`. The objective is to **minimize** this difference.
+
+### Best Possible Case
+
+If \`current_sum == target\`, the difference is **0**, which is the **optimal** result — return immediately.`,
+      },
+      {
+        id: 'algorithm-mechanics',
+        title: '2. Algorithm Mechanics',
+        content: `1. **Sort Array** — Sort the array in non-decreasing order.
+2. **Track Best Difference** — Maintain \`min_diff\` initialized to infinity and \`closest_sum\` to record the target sum.
+3. **Traverse & Calculate** — For each element \`i\` from \`0\` to \`n - 3\`, set \`left = i + 1\` and \`right = n - 1\`.
+4. **Update Best Sum** — Compute \`diff = abs(current_sum - target)\`. If \`diff < min_diff\`, update \`min_diff = diff\` and \`closest_sum = current_sum\`.
+5. **Adjust Pointers**
+   - If \`current_sum == target\` → **return \`current_sum\` immediately** (no closer sum possible).
+   - If \`current_sum < target\` → increment \`left += 1\` to **increase** sum.
+   - If \`current_sum > target\` → decrement \`right -= 1\` to **decrease** sum.
+
+> **No Duplicate Handling Needed** — The problem statement guarantees exactly one solution. Unlike 3Sum, we don't need duplicate skipping logic.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '3. Pseudocode',
+        content: `\`\`\`text
+FUNCTION threeSumClosest(nums, target):
+    SORT nums in ascending order
+    min_diff = +INFINITY
+    result = -INFINITY
+
+    FOR i FROM 0 TO length(nums) - 3:
+        left = i + 1
+        right = length(nums) - 1
+
+        WHILE left < right:
+            sum = nums[i] + nums[left] + nums[right]
+            diff = ABSOLUTE_VALUE(sum - target)
+
+            // Update best sum if a smaller difference from target is found
+            IF min_diff > diff:
+                min_diff = diff
+                result = sum
+
+            IF sum == target:
+                // Exact target match found; no closer sum is possible
+                RETURN sum
+            ELSE IF sum > target:
+                // Sum is greater than target, move right pointer left to reduce sum
+                right = right - 1
+            ELSE:
+                // Sum is smaller than target, move left pointer right to increase sum
+                left = left + 1
+
+    RETURN result
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '4. Complexity Analysis',
+        content: `- **Time Complexity: O(n²)** — Sorting takes **O(n log n)** and the nested two-pointer iteration takes **O(n²)**. Total: \`O(n log n + n²) = O(n²)\`.
+- **Space Complexity: O(1)** auxiliary space.`,
+      },
+      {
+        id: 'comparison',
+        title: '5. Comparison with 3Sum',
+        content: `| Problem | Target | Goal | Duplicate Handling | Time Complexity | Space Complexity |
+|---|---|---|---|---|---|
+| **3Sum** | Fixed 0 | Return all unique triplets | Required for \`i\`, \`left\`, \`right\` | O(n²) | O(1) |
+| **3Sum Closest** | Variable target | Return single closest sum | Not required (single solution assumed) | O(n²) | O(1) |`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
