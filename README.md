@@ -42,6 +42,8 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
 | [Two Sum (Sorted Array)](./src/visualizers/two-pointers/TwoSum.tsx) | Easy | Opposite-end pointers | O(n) time, O(1) space |
 | [Remove Duplicates from Sorted Array](./src/visualizers/two-pointers/RemoveDuplicatesFromSortedArray.tsx) | Easy | Slow / fast pointers | O(n) time, O(1) space |
 | [Squares of a Sorted Array](./src/visualizers/two-pointers/SquaresOfSortedArray.tsx) | Easy | Opposite-end pointers, right-to-left fill | O(n) time, O(n) space |
+| [3Sum (Triplet Sum to Zero)](./src/visualizers/two-pointers/ThreeSum.tsx) | Medium | Outer loop + inner two pointers, duplicate skipping | O(n²) time, O(1) space |
+| [3Sum Closest](./src/visualizers/two-pointers/ThreeSumClosest.tsx) | Medium | Outer loop + inner two pointers, best-diff tracking | O(n²) time, O(1) space |
 
 > More categories (Sliding Window, Binary Search, Dynamic Programming, Graphs) are on the roadmap.
 
@@ -63,12 +65,15 @@ Reading an algorithm in a book is one thing — *watching* it run, step by step,
   - Instant `Previous` / `Next` navigation (no re-computation)
   - Easy to test — `generateSteps()` is a pure function
   - Easy to add new algorithms — implement the same pattern
+
 - **Registry-based routing** — All algorithms live in [`src/data/algorithms.ts`](./src/data/algorithms.ts). Adding a new algorithm is:
   1. Create a visualizer component
   2. Add an entry to the registry
   3. Done — routes, home page, and category page all update automatically.
 
 - **Data-driven notes** — Study notes live as markdown in [`src/data/notes.ts`](./src/data/notes.ts), keyed by category ID and optionally by algorithm ID. Adding notes for a new category *or* a specific algorithm is a single data entry — the routes, pages, and conditional UI all update automatically.
+
+- **Lazy-loaded notes** — `NotesPage` and its `react-markdown` dependency chain (~140 kB) are code-split via `React.lazy` and loaded only on notes routes. Vendor chunks (`react-vendor`, `markdown-vendor`) are split separately for better browser caching.
 
 ## Getting Started
 
@@ -106,7 +111,9 @@ src/
     └── two-pointers/
         ├── TwoSum.tsx
         ├── RemoveDuplicatesFromSortedArray.tsx
-        └── SquaresOfSortedArray.tsx
+        ├── SquaresOfSortedArray.tsx
+        ├── ThreeSum.tsx
+        └── ThreeSumClosest.tsx
 ```
 
 ## Adding a New Algorithm
@@ -134,7 +141,10 @@ src/
   - [x] Two Sum (Sorted Array)
   - [x] Remove Duplicates from Sorted Array
   - [x] Squares of a Sorted Array
+  - [x] 3Sum (Triplet Sum to Zero)
+  - [x] 3Sum Closest
 - [x] Study Notes section — markdown-driven, GfG-style
+- [x] Algorithm-level notes for 3Sum and 3Sum Closest
 
 **Upcoming**
 - [ ] Sliding Window category — Max Sum Subarray of size K, Longest Substring Without Repeating Characters
