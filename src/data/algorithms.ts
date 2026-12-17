@@ -2,6 +2,7 @@ import React from 'react';
 import TwoSumTwoPointersVisualizer from '../visualizers/two-pointers/TwoSum';
 import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplicatesFromSortedArray';
 import SquaresOfSortedArrayVisualizer from '../visualizers/two-pointers/SquaresOfSortedArray';
+import ThreeSumVisualizer from '../visualizers/two-pointers/ThreeSum';
 
 export interface Algorithm {
   id: string;
@@ -59,8 +60,14 @@ export const categories: Category[] = [
         difficulty: 'Easy',
         component: SquaresOfSortedArrayVisualizer,
       },
-      // Future:
-      // { id: 'three-sum', name: '3Sum', ... , component: ThreeSumVisualizer },
+      {
+        id: 'three-sum',
+        name: '3Sum (Triplet Sum to Zero)',
+        shortDescription:
+          'Sorted array me teen numbers dhoondo jinka sum zero ho. Outer loop ek element fix karta hai, inner loop two pointers se pair dhoondta hai. O(n²) time.',
+        difficulty: 'Medium',
+        component: ThreeSumVisualizer,
+      },
     ],
   },
   // Future categories:
