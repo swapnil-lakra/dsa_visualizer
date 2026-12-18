@@ -4,6 +4,7 @@ import RemoveDuplicatesVisualizer from '../visualizers/two-pointers/RemoveDuplic
 import SquaresOfSortedArrayVisualizer from '../visualizers/two-pointers/SquaresOfSortedArray';
 import ThreeSumVisualizer from '../visualizers/two-pointers/ThreeSum';
 import ThreeSumClosestVisualizer from '../visualizers/two-pointers/ThreeSumClosest';
+import TripletsSmallerSumVisualizer from '../visualizers/two-pointers/TripletsSmallerSum';
 
 export interface Algorithm {
   id: string;
@@ -76,6 +77,14 @@ export const categories: Category[] = [
           'Sorted array me teen numbers dhoondo jinka sum target ke sabse kareeb ho. Outer loop + inner two pointers. min_diff aur best result track karta hai. O(n²) time.',
         difficulty: 'Medium',
         component: ThreeSumClosestVisualizer,
+      },
+      {
+        id: 'triplets-smaller-sum',
+        name: 'Triplets with Smaller Sum',
+        shortDescription:
+          'Sorted array me kitne triplets hain jinka sum target se chota hai — count karo. Batch counting trick: jab sum < target, (right - left) triplets ek saath count ho jaate hain. O(n²) time.',
+        difficulty: 'Medium',
+        component: TripletsSmallerSumVisualizer,
       },
     ],
   },
