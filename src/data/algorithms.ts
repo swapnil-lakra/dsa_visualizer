@@ -5,6 +5,7 @@ import SquaresOfSortedArrayVisualizer from '../visualizers/two-pointers/SquaresO
 import ThreeSumVisualizer from '../visualizers/two-pointers/ThreeSum';
 import ThreeSumClosestVisualizer from '../visualizers/two-pointers/ThreeSumClosest';
 import TripletsSmallerSumVisualizer from '../visualizers/two-pointers/TripletsSmallerSum';
+import DutchNationalFlagVisualizer from '../visualizers/two-pointers/DutchNationalFlag';
 
 export interface Algorithm {
   id: string;
@@ -85,6 +86,14 @@ export const categories: Category[] = [
           'Sorted array me kitne triplets hain jinka sum target se chota hai — count karo. Batch counting trick: jab sum < target, (right - left) triplets ek saath count ho jaate hain. O(n²) time.',
         difficulty: 'Medium',
         component: TripletsSmallerSumVisualizer,
+      },
+      {
+        id: 'dutch-national-flag',
+        name: 'Dutch National Flag (Sort Colors)',
+        shortDescription:
+          'Array of 0s, 1s, and 2s ko single pass me sort karo. Three pointers (low, mid, high) maintain karte hain — invariant: [0s | 1s | unknown | 2s]. O(n) time, O(1) space.',
+        difficulty: 'Medium',
+        component: DutchNationalFlagVisualizer,
       },
     ],
   },
