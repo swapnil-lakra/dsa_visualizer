@@ -661,6 +661,205 @@ FUNCTION threeSumClosest(nums, target):
       },
     ],
   },
+    // ============================================================
+  // ALGORITHM-LEVEL NOTES: Triplets with Smaller Sum
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'triplets-smaller-sum',
+    title: 'Triplets with Smaller Sum — Study Notes',
+    lastUpdated: '2025-12-20',
+    sections: [
+      {
+        id: 'problem-statement',
+        title: '1. Problem Statement & Constraints',
+        content: `**Goal:** Given an array of **n distinct integers** and a target value \`sum\`, find the **number of unique index triplets** \`(i, j, k)\` such that:
+
+\`\`\`text
+arr[i] + arr[j] + arr[k] < sum
+\`\`\`
+
+**Constraint:** All elements in the array are **distinct**, so duplicate handling is **not** required.`,
+      },
+      {
+        id: 'core-intuition',
+        title: '2. Core Intuition & 2-Pointer Mechanics',
+        content: `- **Setup** — Sort the array in **ascending** order.
+- **Outer Loop** — Fix index \`i\` from \`0\` to \`n - 3\`.
+- **Inner Pointers** — For each fixed \`i\`, initialize \`left = i + 1\` and \`right = n - 1\`.
+- **Sum Comparison** — Calculate \`current_sum = arr[i] + arr[left] + arr[right]\`.`,
+      },
+      {
+        id: 'key-shortcut',
+        title: '3. The Key Shortcut: (right - left)',
+        content: `- **When \`current_sum >= target\`** — The sum is **too large**. Decrement \`right -= 1\` to reduce the sum.
+- **When \`current_sum < target\`** — Since the array is sorted, if \`arr[i] + arr[left] + arr[right] < target\`, then **substituting \`right\` with any element to its left** (indices between \`left + 1\` and \`right - 1\`) will **also produce a sum strictly less than target**.
+
+Therefore, for this fixed \`(i, left)\` pair, there are **\`right - left\` valid triplets**. Add \`right - left\` **directly** to the total count, then increment \`left += 1\`.
+
+> **Why this works:** The sorted array gives us a monotonic property — as the third element gets smaller (moving left), the sum gets smaller. So once \`arr[left]\` is valid with \`arr[right]\`, all elements between them are also valid. **Batch counting** avoids an inner loop.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '4. Pseudocode',
+        content: `\`\`\`text
+FUNCTION countTriplets(arr, targetSum):
+    n = length(arr)
+    IF n < 3:
+        RETURN 0
+
+    SORT(arr)          // ascending order mein sort karein
+    count = 0
+
+    FOR i = 0 TO n - 3:
+        left = i + 1
+        right = n - 1
+
+        WHILE left < right:
+            currentSum = arr[i] + arr[left] + arr[right]
+
+            IF currentSum < targetSum:
+                count = count + (right - left)
+                left = left + 1
+            ELSE:
+                right = right - 1
+
+    RETURN count
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '5. Complexity Analysis',
+        content: `- **Time Complexity: O(n²)** — Sorting takes **O(n log n)** and the nested two-pointer traversal takes **O(n²)**. Total: \`O(n log n + n²) = O(n²)\`.
+- **Space Complexity: O(1)** auxiliary space.`,
+      },
+      {
+        id: 'comparison',
+        title: '6. Summary — Two Pointers Pattern: Most Important Questions',
+        content: `| Problem | Key Challenge | Pointer Strategy | Core Formula / Rule | Time | Space |
+|---|---|---|---|---|---|
+| **Triplets with Smaller Sum** | Count triplets with sum < target. | Fixed \`i\` + \`left\` & \`right\`. | If sum < target, add \`(right - left)\`. | O(n²) | O(1) |
+| **Dutch National Flag** | Sort 0, 1, 2 in 1 pass in-place. | 3 pointers (\`low\`, \`mid\`, \`high\`). | Swap 0 to low, 2 to high (do not advance mid on 2). | O(n) | O(1) |`,
+      },
+    ],
+  },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Dutch National Flag (Sort Colors)
+  // ============================================================
+  {
+    categoryId: 'two-pointers',
+    algorithmId: 'dutch-national-flag',
+    title: 'Dutch National Flag (Sort Colors) — Study Notes',
+    lastUpdated: '2025-12-20',
+    sections: [
+      {
+        id: 'problem-statement',
+        title: '1. Problem Statement & Constraints',
+        content: `**Goal:** Given an unsorted array containing only **0s, 1s, and 2s**, sort the array **in-place** so all 0s come first, followed by 1s, and then 2s.
+
+**Constraints:**
+- Must be solved **in-place** (no extra arrays)
+- **Without using library sorting functions**
+- In a **single linear pass**`,
+      },
+      {
+        id: 'approach-comparison',
+        title: '2. Approach Comparison',
+        content: `| Approach | Strategy | Time | Space | Passes | Notes |
+|---|---|---|---|---|---|
+| **Brute Force** | Partition into 3 separate sub-arrays (0s, 1s, 2s) and concatenate | O(n) | O(n) | 2 | **Fails space constraint** |
+| **Counting Sort** | Count frequencies of 0, 1, 2 in pass 1; overwrite array in pass 2 | O(n) | O(1) | 2 | Requires **2 full array passes** |
+| **Dutch National Flag (Optimal)** | 3-pointer partition algorithm | O(n) | O(1) | **1** | Single pass optimal solution |`,
+      },
+      {
+        id: 'three-pointers-regions',
+        title: '3. The 3 Pointers & 4 Array Regions',
+        content: `The array is conceptually partitioned into **four distinct regions** using three pointers: \`low\`, \`mid\`, and \`high\`:
+
+| Region | Contents | Notes |
+|---|---|---|
+| \`[0 .. low]\` | Only 0s | Confirmed final positions |
+| \`[low + 1 .. mid - 1]\` | Only 1s | Confirmed final positions |
+| \`[mid .. high - 1]\` | Unknown / Unsorted | Currently under inspection |
+| \`[high .. n - 1]\` | Only 2s | Confirmed final positions |
+
+**Initial setup (pseudocode):** \`low = -1\`, \`mid = 0\`, \`high = n\`
+
+> **Classic variant:** Some references initialize \`low = 0\`, \`high = n - 1\` and use \`while mid <= high\` with unconditional swaps. The pseudocode here uses the **optimized variant** with sentinel boundaries (\`-1\`, \`n\`) that **skips redundant self-swaps** — explained in the next section. Both produce the same sorted output.`,
+      },
+      {
+        id: 'iterative-logic',
+        title: '4. Iterative Logic (while mid < high)',
+        content: `### Case 1: \`arr[mid] == 0\`
+
+Target — move the 0 into the 0s region at position \`low + 1\`:
+
+- If \`arr[low + 1] == 0\` → **no swap needed** (already 0 there). Expand 0s region: \`low += 1\`, \`mid += 1\`
+- Else → **swap** \`arr[low + 1]\` and \`arr[mid]\`, then \`low += 1\`, \`mid += 1\`
+
+**Why is it safe to advance mid?** \`arr[low + 1]\` originally held a **1** (it's in the 1s region boundary). After swapping, the 1 moves to \`mid\`, and since it's already in its correct region, we can advance \`mid\` past it.
+
+### Case 2: \`arr[mid] == 1\`
+
+The 1 is **already in its designated middle region**. Simply advance: \`mid += 1\`.
+
+### Case 3: \`arr[mid] == 2\`
+
+Target — move the 2 into the 2s region at position \`high - 1\`:
+
+- If \`arr[high - 1] == 2\` → **no swap needed** (already 2 there). Expand 2s region: \`high -= 1\`
+- Else → **swap** \`arr[high - 1]\` and \`arr[mid]\`, then \`high -= 1\`
+
+> ⚠️ **CRITICAL RULE — Do NOT increment \`mid\` on Case 3.** The element swapped from \`high - 1\` comes from the **uninspected region** (unknown). It could be 0, 1, or 2 — we must evaluate it at index \`mid\` in the **next iteration**.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '5. Pseudocode',
+        content: `\`\`\`text
+FUNCTION sortColors(nums):
+    low = -1
+    high = LENGTH(nums)
+    mid = 0
+
+    WHILE mid < high:
+        IF nums[mid] == 0:
+            IF nums[low + 1] == 0:
+                low = low + 1
+                mid = mid + 1
+            ELSE:
+                SWAP(nums[low + 1], nums[mid])
+                low = low + 1
+                mid = mid + 1
+
+        ELSE IF nums[mid] == 1:
+            mid = mid + 1
+
+        ELSE:   // nums[mid] == 2
+            IF nums[high - 1] == 2:
+                high = high - 1
+            ELSE:
+                SWAP(nums[high - 1], nums[mid])
+                high = high - 1
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '6. Complexity Analysis',
+        content: `- **Time Complexity: O(n)** — Solved in a single linear pass. The \`mid\` pointer moves at most \`n\` times, and each element is inspected once.
+- **Space Complexity: O(1)** — Strictly in-place. Only three pointer variables used.`,
+      },
+      {
+        id: 'comparison',
+        title: '7. Summary — Two Pointers Pattern: Most Important Questions',
+        content: `| Problem | Key Challenge | Pointer Strategy | Core Formula / Rule | Time | Space |
+|---|---|---|---|---|---|
+| **Triplets with Smaller Sum** | Count triplets with sum < target. | Fixed \`i\` + \`left\` & \`right\`. | If sum < target, add \`(right - left)\`. | O(n²) | O(1) |
+| **Dutch National Flag** | Sort 0, 1, 2 in 1 pass in-place. | 3 pointers (\`low\`, \`mid\`, \`high\`). | Swap 0 to low, 2 to high (do not advance mid on 2). | O(n) | O(1) |`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
