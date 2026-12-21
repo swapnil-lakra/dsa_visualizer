@@ -6,6 +6,7 @@ import ThreeSumVisualizer from '../visualizers/two-pointers/ThreeSum';
 import ThreeSumClosestVisualizer from '../visualizers/two-pointers/ThreeSumClosest';
 import TripletsSmallerSumVisualizer from '../visualizers/two-pointers/TripletsSmallerSum';
 import DutchNationalFlagVisualizer from '../visualizers/two-pointers/DutchNationalFlag';
+import MaxSubarraySumVisualizer from '../visualizers/sliding-window/MaxSubarraySum';
 
 export interface Algorithm {
   id: string;
@@ -94,6 +95,23 @@ export const categories: Category[] = [
           'Array of 0s, 1s, and 2s ko single pass me sort karo. Three pointers (low, mid, high) maintain karte hain — invariant: [0s | 1s | unknown | 2s]. O(n) time, O(1) space.',
         difficulty: 'Medium',
         component: DutchNationalFlagVisualizer,
+      },
+    ],
+  },
+  {
+    id: 'sliding-window',
+    name: 'Sliding Window',
+    description:
+      'Contiguous subarrays/substrings ko ek fixed ya variable window ke through process karo. O(n) time me — brute force O(n²) ko O(n) banata hai.',
+    icon: '🪟',
+    algorithms: [
+      {
+        id: 'max-subarray-size-k',
+        name: 'Max Sum Subarray of Size K',
+        shortDescription:
+          'Array me k consecutive elements ka maximum sum dhoondo. Sliding window technique — pehli window ka sum nikaalo, phir har slide me ek element remove aur ek add karo. O(n) time, O(1) space.',
+        difficulty: 'Easy',
+        component: MaxSubarraySumVisualizer,
       },
     ],
   },
