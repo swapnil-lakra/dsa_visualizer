@@ -860,6 +860,110 @@ END FUNCTION
       },
     ],
   },
+
+    // ============================================================
+  // CATEGORY-LEVEL NOTES: Sliding Window — Introduction
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    title: 'Introduction to Sliding Window — Study Notes',
+    lastUpdated: '2025-12-21',
+    sections: [
+      {
+        id: 'core-concept',
+        title: '1. Core Concept & Intuition',
+        content: `- **Definition** — The **Sliding Window** pattern uses two pointers (\`low\` and \`high\`) to define a **contiguous range (window)** over an array or string that dynamically or steadily shifts rightward.
+- **Relationship to Two Pointers** — Sliding Window builds directly on top of the **Two Pointer** pattern.
+
+### Pointer Mechanics
+
+| Action | How | Effect |
+|---|---|---|
+| **Expanding the Window** | Increment \`high++\` | Right edge moves forward — **adds** new elements to the window |
+| **Shrinking the Window** | Increment \`low++\` | Left edge moves forward — **removes** elements from the window |
+
+> **Key Rule:** Both pointers move **exclusively in the rightward direction**.`,
+      },
+      {
+        id: 'decision-flowchart',
+        title: '2. Decision Flowchart: When to Use Sliding Window?',
+        content: `Before applying Sliding Window, verify the problem against these **three criteria**:
+
+1. **Data Structure** — The input must be an **Array** or a **String**. *(It does not apply to Linked Lists in 99.9% of cases)*.
+2. **Contiguous Sub-structure** — The problem requires evaluating a **Subarray** (for arrays) or a **Substring** (for strings).
+   - ⚠️ **Critical Distinction** — Subarrays and substrings are strictly **contiguous**. Do not confuse them with **subsequences**, which allow non-contiguous elements.
+3. **Target Operations / Keywords** — The problem asks to calculate or optimize one of the following metrics across contiguous windows:
+   - **Extremes** — Maximum, Minimum, Longest, Shortest
+   - **Aggregates** — Sum, Average, Count
+   - **Constraints** — At most \`k\`, At least \`k\`, Exactly \`k\``,
+      },
+      {
+        id: 'types',
+        title: '3. Types of Sliding Window',
+        content: `The Sliding Window pattern is categorized into **two main types** based on whether the window size is fixed or dynamic:
+
+\`\`\`text
+                     ┌─────────────────────────┐
+                     │     Sliding Window      │
+                     └────────────┬────────────┘
+                                  │
+         ┌────────────────────────┴────────────────────────┐
+         ▼                                                 ▼
+┌──────────────────┐                              ┌──────────────────┐
+│ Fixed Size Window│                              │ Dynamic Window   │
+│ (Length K given) │                              │ (Length varies)  │
+└──────────────────┘                              └──────────────────┘
+\`\`\`
+
+1. **Fixed-Size Window** — The length/size (\`k\`) of the subarray or substring is **explicitly specified** in the problem statement.
+2. **Dynamic / Variable-Size Window** — The length of the subarray or substring is **not fixed**, allowing the window to expand or shrink freely depending on problem constraints.`,
+      },
+      {
+        id: 'fixed-size-mechanics',
+        title: '4. Fixed-Size Window Mechanics',
+        content: `### Problem Scenario
+
+Find the **maximum sum** of all contiguous subarrays of a **fixed length \`k = 3\`**.
+
+### Brute Force vs. Sliding Window
+
+| Approach | Strategy | Time Complexity |
+|---|---|---|
+| **Brute Force** | Generate all subarrays of size \`k\` and sum their elements independently from scratch | O(n · k) |
+| **Sliding Window** | Compute the sum of the first window, then update the sum incrementally as the window shifts | **O(n)** |
+
+### Window Transition Formula
+
+Instead of re-adding all elements when shifting the window from position \`i\` to \`i+1\`, notice that the middle elements remain **overlapping**:
+
+\`\`\`text
+New Window Sum = Current Window Sum - Outgoing Element (Left) + Incoming Element (Right)
+\`\`\`
+
+### Algorithm Steps
+
+1. **Step 1** — Compute sum of the initial window of size \`k\`.
+2. **Step 2** — Slide the window right by 1 index.
+3. **Step 3** — Subtract \`arr[low]\` (element exiting left) and add \`arr[high]\` (element entering right).`,
+      },
+      {
+        id: 'dynamic-mechanics',
+        title: '5. Dynamic / Variable-Size Window Mechanics',
+        content: `- **When to Use** — Applied when the problem **does not specify** a fixed window size \`k\`.
+- **Behavior** — The window dynamically **expands** (via \`high++\`) to satisfy a condition or **shrinks** (via \`low++\`) to fix a violated condition.
+- **Window Size Variability** — Depending on the state of the array, the window width may grow large or shrink small throughout execution.`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Matrix',
+        content: `| Property | Two Pointers (General) | Fixed Sliding Window | Dynamic Sliding Window |
+|---|---|---|---|
+| **Pointer Movement** | Opposite ends or same direction | Moving together at distance \`k\` | Moving independently rightward |
+| **Window Length** | Variable / N/A | Fixed to constant \`k\` | Dynamic (grows and shrinks) |
+| **Primary Trigger** | Sorted Array / Pairs / Triplets | *"Subarray of size K"* + Max/Min/Sum | *"Longest/Shortest Substring/Subarray"* |`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
