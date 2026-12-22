@@ -964,6 +964,214 @@ New Window Sum = Current Window Sum - Outgoing Element (Left) + Incoming Element
       },
     ],
   },
+    // ============================================================
+  // ALGORITHM-LEVEL NOTES: Max Sum Subarray of Size K
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    algorithmId: 'max-subarray-size-k',
+    title: 'Max Sum Subarray of Size K — Study Notes',
+    lastUpdated: '2025-12-21',
+    sections: [
+      {
+        id: 'framework',
+        title: '1. The 4-Step Universal Sliding Window Framework',
+        content: `### Pattern Identification Checklist
+
+Before writing code, verify that the problem meets these conditions:
+
+1. **Input Data Structure** — Array, List, or String.
+2. **Sub-structure** — Requires evaluating a **contiguous** Subarray or Substring.
+3. **Target Metric** — Asks for optimization or calculation of metrics such as **Max, Min, Longest, Shortest, Sum, Count, Average**, or constraints like **At most K, At least K, Exactly K**.
+
+> If all three conditions match, the optimal solution will be **Sliding Window** rather than complex approaches like Dynamic Programming or Trees.
+
+### The 4 Operational Steps
+
+1. **Identify Pattern** — Confirm that the problem matches the Sliding Window criteria.
+2. **Determine Window Type** — Classify whether the window is **Fixed-Size** or **Variable/Dynamic-Size**.
+3. **Compute Initial Information** — Establish the starting window position and compute its initial state/information (e.g., initial sum).
+4. **Slide & Update Information** — Iteratively slide or resize the window, incrementally update its information, and process until reaching the end of the array.`,
+      },
+      {
+        id: 'problem-statement',
+        title: '2. Problem Statement & Identification',
+        content: `- **Goal** — Given an array of integers and a number \`K\`, find the **maximum sum** among all contiguous subarrays of fixed size \`K\`.
+- **Window Classification** — **Fixed-Size Window** because \`K\` is explicitly given in the problem statement.`,
+      },
+      {
+        id: 'intuition',
+        title: '3. Intuition: The "Bank Balance" Update Rule',
+        content: `- **Naive Recalculation** — Summing all \`K\` elements from scratch for every window takes unnecessary **O(n · K)** work.
+- **Incremental Update** — When sliding a fixed window rightward, the **middle elements overlap**. Simply subtract the outgoing element from the left and add the incoming element on the right:
+
+\`\`\`text
+New Sum = Current Sum - Outgoing (arr[low - 1]) + Incoming (arr[high])
+\`\`\`
+
+### Example — \`arr = [100, 200, 300, 400]\`, \`K = 2\`
+
+- **Window 1** \`[100, 200]\` → Sum = **300**
+- **Window 2** \`[200, 300]\` → Sum = 300 − 100 + 300 = **500**
+- **Window 3** \`[300, 400]\` → Sum = 500 − 200 + 400 = **700**
+- **Maximum Sum = 700**`,
+      },
+      {
+        id: 'pointer-setup-pseudocode',
+        title: '4. Pointer Setup & Pseudocode',
+        content: `- **Pointer Setup** — Initialize \`low = 0\` and \`high = K - 1\`.
+- **First Window** — Compute the initial sum by iterating from index \`0\` to \`high\`.
+
+\`\`\`text
+FUNCTION maxSubarraySum(arr, k):
+    len = LENGTH(arr)
+    low = 0
+    high = k - 1
+    result = 0
+    sum = 0
+
+    IF k <= 0 OR k > len:
+        RETURN 0
+
+    FOR i = 0 TO k - 1:
+        result = result + arr[i]
+        sum = sum + arr[i]
+
+    low = low + 1
+    high = high + 1
+
+    WHILE high < len:
+        sum = (sum - arr[low - 1]) + arr[high]
+
+        IF sum > result:
+            result = sum
+
+        low = low + 1
+        high = high + 1
+
+    RETURN result
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '5. Complexity Analysis',
+        content: `- **Time Complexity: O(n)** — The array is traversed in a **single pass**.
+- **Space Complexity: O(1)** auxiliary space.`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Matrix: Fixed vs. Variable Window',
+        content: `| Feature | Fixed-Size Window (Max Sum) | Variable-Size Window (Min Size Sum) |
+|---|---|---|
+| **Window Length (K)** | Given explicitly in problem statement | Not specified; dynamic |
+| **Pointer Initialization** | \`low = 0\`, \`high = K - 1\` | \`low = 0\`, \`high = 0\` |
+| **Pointer Movement** | \`low\` and \`high\` increment together | \`high\` expands rightward; \`low\` catches up to shrink |
+| **Core Condition** | Window size remains constant | Window shrinks while \`sum >= target\` |
+| **Time Complexity** | O(n) | O(n) amortized |`,
+      },
+    ],
+  },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Minimum Size Subarray Sum
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    algorithmId: 'min-size-subarray-sum',
+    title: 'Minimum Size Subarray Sum — Study Notes',
+    lastUpdated: '2025-12-21',
+    sections: [
+      {
+        id: 'framework',
+        title: '1. The 4-Step Universal Sliding Window Framework',
+        content: `### Pattern Identification Checklist
+
+Before writing code, verify that the problem meets these conditions:
+
+1. **Input Data Structure** — Array, List, or String.
+2. **Sub-structure** — Requires evaluating a **contiguous** Subarray or Substring.
+3. **Target Metric** — Asks for optimization or calculation of metrics such as **Max, Min, Longest, Shortest, Sum, Count, Average**, or constraints like **At most K, At least K, Exactly K**.
+
+> If all three conditions match, the optimal solution will be **Sliding Window** rather than complex approaches like Dynamic Programming or Trees.
+
+### The 4 Operational Steps
+
+1. **Identify Pattern** — Confirm that the problem matches the Sliding Window criteria.
+2. **Determine Window Type** — Classify whether the window is **Fixed-Size** or **Variable/Dynamic-Size**.
+3. **Compute Initial Information** — Establish the starting window position and compute its initial state/information (e.g., initial sum).
+4. **Slide & Update Information** — Iteratively slide or resize the window, incrementally update its information, and process until reaching the end of the array.`,
+      },
+      {
+        id: 'problem-statement',
+        title: '2. Problem Statement & Identification',
+        content: `- **Goal** — Given an array of **positive integers** and a \`target\`, return the **minimum length** of a contiguous subarray whose sum is **>= target**. Return **0** if no such subarray exists.
+- **Window Classification** — **Variable / Dynamic-Size Window** because **no fixed length \`K\`** is specified.`,
+      },
+      {
+        id: 'intuition',
+        title: '3. Intuition: The "Amazon Hiring & Firing" Analogy',
+        content: `- **Starting Position** — Initialize both pointers at the **same origin**: \`low = 0\` and \`high = 0\` (starting with a window of size 1).
+- **Hiring (Expanding)** — Advance \`high\` (\`high++\`) and add \`arr[high]\` to \`sum\` to **expand** the window until \`sum >= target\` is satisfied.
+- **Firing (Shrinking)** — Once \`sum >= target\` is met:
+  1. **Record** the current window length: \`high - low + 1\`
+  2. **Shrink** the window from the left to test if a smaller window can still meet the target — subtract the removed element (\`sum -= nums[low]\`) and advance \`low++\` **as long as \`sum >= target\` holds**.
+
+> **Why it works:** Because all numbers are positive, adding more elements always increases the sum. So once we hit \`sum >= target\`, we know a valid window exists — and we can try to **trim from the left** without breaking the condition. The moment \`sum < target\`, we need to expand again.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '4. Pseudocode',
+        content: `\`\`\`text
+FUNCTION minSubArrayLen(target, nums):
+    len = LENGTH(nums)
+    low = 0
+    high = 0
+    sum = 0
+    result = INFINITY
+
+    IF len <= 0:
+        RETURN 0
+
+    sum = nums[high]
+
+    WHILE high < len:
+        WHILE sum >= target:
+            count = (high - low) + 1
+            IF count < result:
+                result = count
+            low = low + 1
+            sum = sum - nums[low - 1]
+
+        high = high + 1
+        IF high == len:
+            BREAK
+        sum = sum + nums[high]
+
+    IF result != INFINITY:
+        RETURN result
+    ELSE:
+        RETURN 0
+\`\`\``,
+      },
+      {
+        id: 'complexity',
+        title: '5. Complexity Analysis',
+        content: `- **Time Complexity: O(n) amortized** — Even with the **nested while loop**, both \`low\` and \`high\` move forward **at most n times** each. Total work is O(n), not O(n²).
+- **Space Complexity: O(1)** auxiliary space.`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Matrix: Fixed vs. Variable Window',
+        content: `| Feature | Fixed-Size Window (Max Sum) | Variable-Size Window (Min Size Sum) |
+|---|---|---|
+| **Window Length (K)** | Given explicitly in problem statement | Not specified; dynamic |
+| **Pointer Initialization** | \`low = 0\`, \`high = K - 1\` | \`low = 0\`, \`high = 0\` |
+| **Pointer Movement** | \`low\` and \`high\` increment together | \`high\` expands rightward; \`low\` catches up to shrink |
+| **Core Condition** | Window size remains constant | Window shrinks while \`sum >= target\` |
+| **Time Complexity** | O(n) | O(n) amortized |`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
