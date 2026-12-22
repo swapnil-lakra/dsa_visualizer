@@ -7,6 +7,7 @@ import ThreeSumClosestVisualizer from '../visualizers/two-pointers/ThreeSumClose
 import TripletsSmallerSumVisualizer from '../visualizers/two-pointers/TripletsSmallerSum';
 import DutchNationalFlagVisualizer from '../visualizers/two-pointers/DutchNationalFlag';
 import MaxSubarraySumVisualizer from '../visualizers/sliding-window/MaxSubarraySum';
+import MinSizeSubarraySumVisualizer from '../visualizers/sliding-window/MinSizeSubarraySum';
 
 export interface Algorithm {
   id: string;
@@ -112,6 +113,14 @@ export const categories: Category[] = [
           'Array me k consecutive elements ka maximum sum dhoondo. Sliding window technique — pehli window ka sum nikaalo, phir har slide me ek element remove aur ek add karo. O(n) time, O(1) space.',
         difficulty: 'Easy',
         component: MaxSubarraySumVisualizer,
+      },
+      {
+        id: 'min-size-subarray-sum',
+        name: 'Minimum Size Subarray Sum',
+        shortDescription:
+          'Array me sabse chhota subarray dhoondo jiska sum target ke barabar ya usse bada ho. Dynamic sliding window — window shrink aur expand hota hai. O(n) time, O(1) space.',
+        difficulty: 'Medium',
+        component: MinSizeSubarraySumVisualizer,
       },
     ],
   },
