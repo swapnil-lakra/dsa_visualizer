@@ -9,6 +9,7 @@ import DutchNationalFlagVisualizer from '../visualizers/two-pointers/DutchNation
 import MaxSubarraySumVisualizer from '../visualizers/sliding-window/MaxSubarraySum';
 import MinSizeSubarraySumVisualizer from '../visualizers/sliding-window/MinSizeSubarraySum';
 import LongestSubstringKUniqueVisualizer from '../visualizers/sliding-window/LongestSubstringKUnique';
+import FruitIntoBasketsVisualizer from '../visualizers/sliding-window/FruitIntoBaskets';
 
 export interface Algorithm {
   id: string;
@@ -130,6 +131,14 @@ export const categories: Category[] = [
           'String me sabse lambi substring dhoondo jisme at most k unique characters hon. Dynamic sliding window with a character-frequency map. O(n) time.',
         difficulty: 'Medium',
         component: LongestSubstringKUniqueVisualizer,
+      },
+      {
+        id: 'fruit-into-baskets',
+        name: 'Fruit Into Baskets',
+        shortDescription:
+          'Fruits array me se 2 baskets (2 unique fruit types) me maximum kitne fruits collect kar sakte ho. Special case of Longest Substring with K Uniques — k=2 hardcoded. O(n) time.',
+        difficulty: 'Medium',
+        component: FruitIntoBasketsVisualizer,
       },
     ],
   },
