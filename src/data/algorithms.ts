@@ -8,6 +8,7 @@ import TripletsSmallerSumVisualizer from '../visualizers/two-pointers/TripletsSm
 import DutchNationalFlagVisualizer from '../visualizers/two-pointers/DutchNationalFlag';
 import MaxSubarraySumVisualizer from '../visualizers/sliding-window/MaxSubarraySum';
 import MinSizeSubarraySumVisualizer from '../visualizers/sliding-window/MinSizeSubarraySum';
+import LongestSubstringKUniqueVisualizer from '../visualizers/sliding-window/LongestSubstringKUnique';
 
 export interface Algorithm {
   id: string;
@@ -121,6 +122,14 @@ export const categories: Category[] = [
           'Array me sabse chhota subarray dhoondo jiska sum target ke barabar ya usse bada ho. Dynamic sliding window — window shrink aur expand hota hai. O(n) time, O(1) space.',
         difficulty: 'Medium',
         component: MinSizeSubarraySumVisualizer,
+      },
+      {
+        id: 'longest-substring-k-unique',
+        name: 'Longest Substring with K Uniques',
+        shortDescription:
+          'String me sabse lambi substring dhoondo jisme at most k unique characters hon. Dynamic sliding window with a character-frequency map. O(n) time.',
+        difficulty: 'Medium',
+        component: LongestSubstringKUniqueVisualizer,
       },
     ],
   },
