@@ -10,6 +10,7 @@ import MaxSubarraySumVisualizer from '../visualizers/sliding-window/MaxSubarrayS
 import MinSizeSubarraySumVisualizer from '../visualizers/sliding-window/MinSizeSubarraySum';
 import LongestSubstringKUniqueVisualizer from '../visualizers/sliding-window/LongestSubstringKUnique';
 import FruitIntoBasketsVisualizer from '../visualizers/sliding-window/FruitIntoBaskets';
+import LongestSubstringNoRepeatVisualizer from '../visualizers/sliding-window/LongestSubstringNoRepeat';
 
 export interface Algorithm {
   id: string;
@@ -139,6 +140,14 @@ export const categories: Category[] = [
           'Fruits array me se 2 baskets (2 unique fruit types) me maximum kitne fruits collect kar sakte ho. Special case of Longest Substring with K Uniques — k=2 hardcoded. O(n) time.',
         difficulty: 'Medium',
         component: FruitIntoBasketsVisualizer,
+      },
+      {
+        id: 'longest-substring-no-repeat',
+        name: 'Longest Substring Without Repeating Characters',
+        shortDescription:
+          'String me sabse lambi substring dhoondo jisme koi bhi character repeat na ho. Dynamic sliding window with character-frequency map — all-unique check via size == window length. O(n) time.',
+        difficulty: 'Medium',
+        component: LongestSubstringNoRepeatVisualizer,
       },
     ],
   },
