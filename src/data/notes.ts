@@ -1172,6 +1172,426 @@ FUNCTION minSubArrayLen(target, nums):
       },
     ],
   },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Longest Substring with K Uniques
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    algorithmId: 'longest-substring-k-unique',
+    title: 'Longest Substring with K Uniques — Study Notes',
+    lastUpdated: '2025-12-22',
+    sections: [
+      {
+        id: 'framework',
+        title: '1. Universal Template for Variable-Size Sliding Window',
+        content: `In **variable-size window** problems, the window length is **not fixed** beforehand; it expands and shrinks dynamically based on problem constraints.
+
+### The 4-Step Operational Framework
+
+1. **Initialize Pointers & State** — Set \`low = 0\` and \`high = 0\`. Use a **Hash Map** to track character/element frequencies representing the window's state.
+2. **Expand Window (high++)** — Advance \`high\` through the string/array. Include \`s[high]\` into the frequency hash map.
+3. **Shrink Window (while invalid state)** — If the state **violates** the problem condition, shrink the window from the left:
+   - Decrement frequency of \`s[low]\` in the hash map (remove the key if frequency hits 0).
+   - Advance \`low++\`.
+   - Repeat inside a \`while\` loop until the window state becomes **valid** again.
+4. **Record Result** — Once valid, update the maximum or minimum window length (\`high - low + 1\`) in your result variable.
+
+### Universal Pseudocode
+
+\`\`\`text
+FUNCTION variableSlidingWindow(s, k):
+    // Step 1: Initialize window pointers, state map, and answer
+    low = 0
+    maxLen = 0
+    freqMap = EMPTY_MAP()
+
+    // Expand right boundary (high) one element at a time
+    FOR high = 0 TO LENGTH(s) - 1:
+
+        // Step 2: Include incoming element into current window
+        currentChar = s[high]
+        freqMap[currentChar] = GET_OR_DEFAULT(freqMap, currentChar, 0) + 1
+
+        // Step 3: Shrink window from left while window state is invalid
+        WHILE isInvalid(freqMap, k):
+            leftChar = s[low]
+            freqMap[leftChar] = freqMap[leftChar] - 1
+
+            IF freqMap[leftChar] == 0:
+                DELETE freqMap[leftChar]
+
+            low = low + 1
+
+        // Step 4: Record answer once window state is valid
+        IF isValid(freqMap, k):
+            windowLen = (high - low) + 1
+            maxLen = MAX(maxLen, windowLen)
+
+    RETURN maxLen
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity-proof',
+        title: '2. Time Complexity Analysis: Why Variable Window is O(n)',
+        content: `A common misconception is that a \`while\` loop nested inside a \`for\` loop results in **O(n²)** time complexity.
+
+- **high pointer** — Advances from index \`0\` to \`n - 1\` **exactly n times**.
+- **low pointer** — Only moves forward (never resets back to \`0\`) and travels **at most n steps** across the entire execution of the program.
+- **Total Operations** — **O(n) amortized time complexity**.
+
+> **Why amortized?** Even though the inner \`while\` loop can run many times for a single \`high\` iteration, across the entire algorithm the total work done by \`low\` is bounded by \`n\`. So combined time is \`O(n)\` — not \`O(n²)\`.`,
+      },
+      {
+        id: 'problem-statement',
+        title: '3. Problem Statement',
+        content: `Given a string \`s\` and an integer \`K\`, find the length of the **longest substring** that contains **exactly K unique (distinct) characters**.`,
+      },
+      {
+        id: 'key-logic',
+        title: '4. Key Logic & Pattern Translation',
+        content: `- **Window Information** — A Hash Map stores the character frequencies in the current window. The **size of the Hash Map** (\`len(freq_map)\`) represents the **number of distinct characters** in the window.
+- **Invalid State** — When \`len(freq_map) > K\`, there are **too many distinct characters**.
+- **Shrink Trigger** — \`while len(freq_map) > K\`, shrink the window from the left (\`low++\`) until distinct count drops back to \`K\`.
+- **Record Answer** — Update \`max_len = max(max_len, high - low + 1)\` whenever \`len(freq_map) == K\`.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '5. Pseudocode & Complexity',
+        content: `\`\`\`text
+FUNCTION longestKSubstr(s, k):
+    len = LENGTH(s)
+    count = 0
+    uniqueCount = EMPTY_MAP()        // character -> frequency
+    low = 0
+    high = 0
+
+    WHILE high < len:
+        INCREMENT uniqueCount[s[high]] BY 1
+
+        IF SIZE(uniqueCount) <= k:
+            longestKWord = (high - low) + 1
+            IF count < longestKWord:
+                count = longestKWord
+            high = high + 1
+
+        WHILE SIZE(uniqueCount) > k:
+            DECREMENT uniqueCount[s[low]] BY 1
+
+            IF uniqueCount[s[low]] == 0:
+                REMOVE s[low] FROM uniqueCount
+                high = high + 1
+
+            low = low + 1
+
+    IF SIZE(uniqueCount) == k:
+        RETURN count
+    ELSE:
+        RETURN -1
+END FUNCTION
+\`\`\`
+
+- **Time Complexity: O(n)** — amortized (see Section 2 for proof)
+- **Space Complexity: O(K)** — Hash Map holds at most \`K\` distinct characters`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Comparison Matrix',
+        content: `| Problem | Constraint Type | Valid Window State | Shrink Condition (\`while\`) | Time | Space |
+|---|---|---|---|---|---|
+| **K Distinct Characters** | Exactly \`K\` unique | \`len(map) == K\` | \`len(map) > K\` | O(n) | O(K) |
+| **Fruit Into Baskets** | At most 2 unique | \`len(map) <= 2\` | \`len(map) > 2\` | O(n) | O(1) |
+| **No Repeat Substring** | All unique (0 duplicates) | \`len(map) == window_len\` | \`len(map) < window_len\` | O(n) | O(min(n, m)) |
+
+> \`m\` = alphabet size (e.g., 26 for lowercase letters, 52 for mixed case).`,
+      },
+    ],
+  },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Fruit Into Baskets
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    algorithmId: 'fruit-into-baskets',
+    title: 'Fruit Into Baskets — Study Notes',
+    lastUpdated: '2025-12-22',
+    sections: [
+      {
+        id: 'framework',
+        title: '1. Universal Template for Variable-Size Sliding Window',
+        content: `In **variable-size window** problems, the window length is **not fixed** beforehand; it expands and shrinks dynamically based on problem constraints.
+
+### The 4-Step Operational Framework
+
+1. **Initialize Pointers & State** — Set \`low = 0\` and \`high = 0\`. Use a **Hash Map** to track character/element frequencies representing the window's state.
+2. **Expand Window (high++)** — Advance \`high\` through the string/array. Include \`s[high]\` into the frequency hash map.
+3. **Shrink Window (while invalid state)** — If the state **violates** the problem condition, shrink the window from the left:
+   - Decrement frequency of \`s[low]\` in the hash map (remove the key if frequency hits 0).
+   - Advance \`low++\`.
+   - Repeat inside a \`while\` loop until the window state becomes **valid** again.
+4. **Record Result** — Once valid, update the maximum or minimum window length (\`high - low + 1\`) in your result variable.
+
+### Universal Pseudocode
+
+\`\`\`text
+FUNCTION variableSlidingWindow(s, k):
+    // Step 1: Initialize window pointers, state map, and answer
+    low = 0
+    maxLen = 0
+    freqMap = EMPTY_MAP()
+
+    // Expand right boundary (high) one element at a time
+    FOR high = 0 TO LENGTH(s) - 1:
+
+        // Step 2: Include incoming element into current window
+        currentChar = s[high]
+        freqMap[currentChar] = GET_OR_DEFAULT(freqMap, currentChar, 0) + 1
+
+        // Step 3: Shrink window from left while window state is invalid
+        WHILE isInvalid(freqMap, k):
+            leftChar = s[low]
+            freqMap[leftChar] = freqMap[leftChar] - 1
+
+            IF freqMap[leftChar] == 0:
+                DELETE freqMap[leftChar]
+
+            low = low + 1
+
+        // Step 4: Record answer once window state is valid
+        IF isValid(freqMap, k):
+            windowLen = (high - low) + 1
+            maxLen = MAX(maxLen, windowLen)
+
+    RETURN maxLen
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity-proof',
+        title: '2. Time Complexity Analysis: Why Variable Window is O(n)',
+        content: `A common misconception is that a \`while\` loop nested inside a \`for\` loop results in **O(n²)** time complexity.
+
+- **high pointer** — Advances from index \`0\` to \`n - 1\` **exactly n times**.
+- **low pointer** — Only moves forward (never resets back to \`0\`) and travels **at most n steps** across the entire execution of the program.
+- **Total Operations** — **O(n) amortized time complexity**.
+
+> **Why amortized?** Even though the inner \`while\` loop can run many times for a single \`high\` iteration, across the entire algorithm the total work done by \`low\` is bounded by \`n\`. So combined time is \`O(n)\` — not \`O(n²)\`.`,
+      },
+      {
+        id: 'story-translation',
+        title: '3. Real-World Story vs. Pattern Translation',
+        content: `### Problem Story (Amazon Interview Question)
+
+You are visiting a farm with fruit trees arranged in a line. You have **2 baskets**, and each basket can hold only **one type of fruit**. You must pick fruits **consecutively from left to right**. What is the **maximum number of fruits** you can collect?
+
+### Pattern Translation
+
+> "Find the length of the longest **contiguous subarray** containing **at most 2 distinct elements**."`,
+      },
+      {
+        id: 'differences',
+        title: '4. Differences from "Longest Substring with K Uniques"',
+        content: `1. **Target Distinct Limit** — \`K = 2\` (since there are 2 baskets).
+2. **Condition** — Requires **at most 2 distinct types** (\`len(freq_map) <= 2\`), meaning 1 or 2 distinct types are **both valid**.
+3. **No \`if\` Check Needed for Recording** — Since any window with \`len(freq_map) <= 2\` is valid, you can record the max length on **every iteration** after the \`while\` shrink loop finishes.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '5. Pseudocode & Complexity',
+        content: `\`\`\`text
+FUNCTION totalFruit(fruits):
+    len = LENGTH(fruits)
+    k = 2
+    count = 0
+    uniqueCount = EMPTY_MAP()        // fruitType -> frequency
+    low = 0
+    high = 0
+
+    WHILE high < len:
+        addFruit = fruits[high]
+        INCREMENT uniqueCount[addFruit] BY 1
+
+        IF SIZE(uniqueCount) <= k:
+            basketSize = (high - low) + 1
+            IF count < basketSize:
+                count = basketSize
+            high = high + 1
+
+        WHILE SIZE(uniqueCount) > k:
+            removeFruit = fruits[low]
+            DECREMENT uniqueCount[removeFruit] BY 1
+
+            IF uniqueCount[removeFruit] == 0:
+                REMOVE removeFruit FROM uniqueCount
+                high = high + 1
+
+            low = low + 1
+
+    RETURN count
+\`\`\`
+
+- **Time Complexity: O(n)** — amortized (see Section 2 for proof)
+- **Space Complexity: O(1)** — Hash Map holds at most **3 entries** during expansion (before shrink), at most **2** after shrink. \`K = 2\` is fixed, so space is constant.`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Comparison Matrix',
+        content: `| Problem | Constraint Type | Valid Window State | Shrink Condition (\`while\`) | Time | Space |
+|---|---|---|---|---|---|
+| **K Distinct Characters** | Exactly \`K\` unique | \`len(map) == K\` | \`len(map) > K\` | O(n) | O(K) |
+| **Fruit Into Baskets** | At most 2 unique | \`len(map) <= 2\` | \`len(map) > 2\` | O(n) | O(1) |
+| **No Repeat Substring** | All unique (0 duplicates) | \`len(map) == window_len\` | \`len(map) < window_len\` | O(n) | O(min(n, m)) |
+
+> \`m\` = alphabet size (e.g., 26 for lowercase letters, 52 for mixed case).`,
+      },
+    ],
+  },
+
+  // ============================================================
+  // ALGORITHM-LEVEL NOTES: Longest Substring Without Repeating Characters
+  // ============================================================
+  {
+    categoryId: 'sliding-window',
+    algorithmId: 'longest-substring-no-repeat',
+    title: 'Longest Substring Without Repeating Characters — Study Notes',
+    lastUpdated: '2025-12-22',
+    sections: [
+      {
+        id: 'framework',
+        title: '1. Universal Template for Variable-Size Sliding Window',
+        content: `In **variable-size window** problems, the window length is **not fixed** beforehand; it expands and shrinks dynamically based on problem constraints.
+
+### The 4-Step Operational Framework
+
+1. **Initialize Pointers & State** — Set \`low = 0\` and \`high = 0\`. Use a **Hash Map** to track character/element frequencies representing the window's state.
+2. **Expand Window (high++)** — Advance \`high\` through the string/array. Include \`s[high]\` into the frequency hash map.
+3. **Shrink Window (while invalid state)** — If the state **violates** the problem condition, shrink the window from the left:
+   - Decrement frequency of \`s[low]\` in the hash map (remove the key if frequency hits 0).
+   - Advance \`low++\`.
+   - Repeat inside a \`while\` loop until the window state becomes **valid** again.
+4. **Record Result** — Once valid, update the maximum or minimum window length (\`high - low + 1\`) in your result variable.
+
+### Universal Pseudocode
+
+\`\`\`text
+FUNCTION variableSlidingWindow(s, k):
+    // Step 1: Initialize window pointers, state map, and answer
+    low = 0
+    maxLen = 0
+    freqMap = EMPTY_MAP()
+
+    // Expand right boundary (high) one element at a time
+    FOR high = 0 TO LENGTH(s) - 1:
+
+        // Step 2: Include incoming element into current window
+        currentChar = s[high]
+        freqMap[currentChar] = GET_OR_DEFAULT(freqMap, currentChar, 0) + 1
+
+        // Step 3: Shrink window from left while window state is invalid
+        WHILE isInvalid(freqMap, k):
+            leftChar = s[low]
+            freqMap[leftChar] = freqMap[leftChar] - 1
+
+            IF freqMap[leftChar] == 0:
+                DELETE freqMap[leftChar]
+
+            low = low + 1
+
+        // Step 4: Record answer once window state is valid
+        IF isValid(freqMap, k):
+            windowLen = (high - low) + 1
+            maxLen = MAX(maxLen, windowLen)
+
+    RETURN maxLen
+END FUNCTION
+\`\`\``,
+      },
+      {
+        id: 'complexity-proof',
+        title: '2. Time Complexity Analysis: Why Variable Window is O(n)',
+        content: `A common misconception is that a \`while\` loop nested inside a \`for\` loop results in **O(n²)** time complexity.
+
+- **high pointer** — Advances from index \`0\` to \`n - 1\` **exactly n times**.
+- **low pointer** — Only moves forward (never resets back to \`0\`) and travels **at most n steps** across the entire execution of the program.
+- **Total Operations** — **O(n) amortized time complexity**.
+
+> **Why amortized?** Even though the inner \`while\` loop can run many times for a single \`high\` iteration, across the entire algorithm the total work done by \`low\` is bounded by \`n\`. So combined time is \`O(n)\` — not \`O(n²)\`.`,
+      },
+      {
+        id: 'problem-insight',
+        title: '3. Problem Statement & Core Insight',
+        content: `**Goal** — Find the length of the **longest substring** with **no duplicate characters**.
+
+**Core Insight** — A window has no duplicate characters **if and only if** every character inside it is unique.
+
+### Validation Formula
+
+\`\`\`text
+Window is valid  ⟺  len(freq_map) == (high - low + 1)
+\`\`\`
+
+If \`len(freq_map) < (high - low + 1)\`, it **mathematically proves** that at least one character is **repeated** in the current window.`,
+      },
+      {
+        id: 'shrink-logic',
+        title: '4. Shrink Logic',
+        content: `- **Shrink Trigger** — \`while len(freq_map) < (high - low + 1)\` (or equivalently, \`freq_map[s[high]] > 1\`), shrink from the left (\`low++\`).
+- **Loop Guard** — Note the extra \`low < high\` condition in the pseudocode — ensures we never shrink past the current \`high\` (window can't become empty).
+- **After Shrink** — Window's \`len(freq_map)\` equals its length → all characters unique.`,
+      },
+      {
+        id: 'pseudocode',
+        title: '5. Pseudocode & Complexity',
+        content: `\`\`\`text
+FUNCTION lengthOfLongestSubstring(s):
+    len = LENGTH(s)
+    count = 0
+    uniqueCount = EMPTY_MAP()        // character -> frequency
+    low = 0
+    high = 0
+
+    WHILE high < len:
+        INCREMENT uniqueCount[s[high]] BY 1
+        k = (high - low) + 1
+
+        IF SIZE(uniqueCount) == k:
+            IF count < k:
+                count = k
+
+        WHILE low < high AND SIZE(uniqueCount) < (high - low) + 1:
+            rmChar = s[low]
+            DECREMENT uniqueCount[rmChar] BY 1
+
+            IF uniqueCount[rmChar] == 0:
+                REMOVE rmChar FROM uniqueCount
+
+            low = low + 1
+
+        high = high + 1
+
+    RETURN count
+\`\`\`
+
+> **Note on \`k\` in pseudocode:** Here \`k = high - low + 1\` is the **current window length**, NOT a target unique-count. The check \`SIZE(uniqueCount) == k\` means "all characters in window are unique" (no duplicates).
+
+- **Time Complexity: O(n)** — amortized (see Section 2 for proof)
+- **Space Complexity: O(min(n, m))** — where \`m\` is the alphabet size`,
+      },
+      {
+        id: 'summary-matrix',
+        title: '6. Summary Comparison Matrix',
+        content: `| Problem | Constraint Type | Valid Window State | Shrink Condition (\`while\`) | Time | Space |
+|---|---|---|---|---|---|
+| **K Distinct Characters** | Exactly \`K\` unique | \`len(map) == K\` | \`len(map) > K\` | O(n) | O(K) |
+| **Fruit Into Baskets** | At most 2 unique | \`len(map) <= 2\` | \`len(map) > 2\` | O(n) | O(1) |
+| **No Repeat Substring** | All unique (0 duplicates) | \`len(map) == window_len\` | \`len(map) < window_len\` | O(n) | O(min(n, m)) |
+
+> \`m\` = alphabet size (e.g., 26 for lowercase letters, 52 for mixed case).`,
+      },
+    ],
+  },
 ];
 
 // ============================================================
