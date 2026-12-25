@@ -11,6 +11,7 @@ import MinSizeSubarraySumVisualizer from '../visualizers/sliding-window/MinSizeS
 import LongestSubstringKUniqueVisualizer from '../visualizers/sliding-window/LongestSubstringKUnique';
 import FruitIntoBasketsVisualizer from '../visualizers/sliding-window/FruitIntoBaskets';
 import LongestSubstringNoRepeatVisualizer from '../visualizers/sliding-window/LongestSubstringNoRepeat';
+import LongestRepeatingCharReplacementVisualizer from '../visualizers/sliding-window/LongestRepeatingCharReplacement';
 
 export interface Algorithm {
   id: string;
@@ -148,6 +149,14 @@ export const categories: Category[] = [
           'String me sabse lambi substring dhoondo jisme koi bhi character repeat na ho. Dynamic sliding window with character-frequency map — all-unique check via size == window length. O(n) time.',
         difficulty: 'Medium',
         component: LongestSubstringNoRepeatVisualizer,
+      },
+      {
+        id: 'longest-repeating-char-replacement',
+        name: 'Longest Repeating Character Replacement',
+        shortDescription:
+          'String me sabse lambi substring dhoondo jisme at most k character replacements se sab characters same ban sakte hain. Window validity: (windowLen − maxFreq) ≤ k. O(n) time.',
+        difficulty: 'Medium',
+        component: LongestRepeatingCharReplacementVisualizer,
       },
     ],
   },
